@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
@@ -9,6 +9,7 @@ import { dimensions, grade, reportSchema, total } from "../src/data/ai-opportuni
 import { collection, generate, writeReport } from "./import-ai-opportunities.mjs";
 import { publish, readDelivery } from "./publish-ai-opportunities.mjs";
 import { submit } from "./submit-ai-opportunities.mjs";
+import { dueReports } from "./due-reports.mjs";
 
 const date = "2027-01-31"; // Sunday and month end in Shanghai.
 const links = [["演示", "https://example.org/demo"]];
@@ -36,6 +37,37 @@ function temp(t) {
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	return dir;
 }
+
+test("北京时间到点才出刊：跨年、周日、大小月、闰年与创刊例外", (t) => {
+	const root = temp(t);
+	const pending = iso => dueReports(new Date(iso), root).due.map(x => x.period);
+	assert.deepEqual(pending("2026-12-28T01:00:00Z"), ["daily"]);
+	assert.deepEqual(pending("2026-12-29T00:59:59Z"), []);
+	assert.deepEqual(pending("2026-12-29T01:00:00Z"), ["daily"]);
+	assert.deepEqual(pending("2026-12-31T01:00:00Z"), ["daily", "monthly"]);
+	assert.deepEqual(pending("2026-12-31T16:00:00Z"), []);
+	assert.deepEqual(pending("2027-01-03T01:00:00Z"), ["daily", "weekly"]);
+	assert.deepEqual(pending("2027-04-30T01:00:00Z"), ["daily", "monthly"]);
+	assert.deepEqual(pending("2028-02-28T01:00:00Z"), ["daily"]);
+	assert.deepEqual(pending("2028-02-29T01:00:00Z"), ["daily", "monthly"]);
+});
+
+test("周日遇月末三期依次出刊，10 点优先晨读，迟到只补当日缺项", (t) => {
+	const root = temp(t);
+	const at = time => dueReports(new Date(date + "T" + time + ":00+08:00"), root);
+	const pending = time => at(time).due.map(x => x.period);
+	assert.deepEqual(pending("09:59"), ["daily", "weekly", "monthly"]);
+	assert.deepEqual(pending("10:00"), ["briefing", "daily", "weekly", "monthly"]);
+	writeReport(sample("weekly"), root);
+	assert.deepEqual(pending("10:01"), ["briefing", "daily", "monthly"]);
+	const file = "src/content/briefings/daily-briefing-" + date + ".md";
+	assert.deepEqual(at("10:01").due[0], { period: "briefing", cutoff: "10:00", file });
+	mkdirSync(join(root, "src/content/briefings"), { recursive: true });
+	writeFileSync(join(root, file), "晨读");
+	for (const period of ["daily", "monthly"]) writeReport(sample(period), root);
+	assert.deepEqual(pending("23:59"), []);
+	assert.equal(at("23:59").existing.length, 4);
+});
 
 test("评分分档与证据分离；拒绝越界、重复或排序错位", () => {
 	assert.equal(total(scores), 100);

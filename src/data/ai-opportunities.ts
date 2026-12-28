@@ -65,14 +65,20 @@ const reportFields = z.object({
 	sources: z.array(source).max(80).optional(), shortfall: line().optional(),
 }).strict();
 
+// The launch exception is for historical imports, never for deciding what is due.
+export function isReportDay(period: Period, day: Date) {
+	if (period === "weekly") return day.getUTCDay() === 0;
+	if (period === "monthly") return new Date(day.getTime() + 86400000).getUTCDate() === 1;
+	return true;
+}
+
 export const reportSchema = reportFields.superRefine((report, ctx) => {
 	const { period, pubDate, projects, baseline = [] } = report;
 	const when = new Date(pubDate + "T00:00:00Z");
 	const fail = (message: string) => ctx.addIssue({ code: "custom", message });
 	// Only the three inaugural issues share a single, explicitly dated cutoff.
-	if (pubDate !== launchDate && period === "weekly" && when.getUTCDay() !== 0) fail("周报日期必须是周日");
-	if (pubDate !== launchDate && period === "monthly" && new Date(when.getTime() + 86400000).getUTCDate() !== 1)
-		fail("月报日期必须是月末");
+	if (pubDate !== launchDate && !isReportDay(period, when))
+		fail(period === "weekly" ? "周报日期必须是周日" : "月报日期必须是月末");
 	if (baseline.length && (period !== "daily" || pubDate !== launchDate))
 		fail("历史样本只用于首期导入");
 	if (projects.length < { daily: 5, weekly: 10, monthly: 3 }[period] && !report.shortfall)
