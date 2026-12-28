@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { dimensions, grade, reportSchema, total } from "../src/data/ai-opportunities.ts";
+import { dimensions, grade, launchDate, reportSchema, total } from "../src/data/ai-opportunities.ts";
 import { collection, generate, writeReport } from "./import-ai-opportunities.mjs";
 import { publish, readDelivery } from "./publish-ai-opportunities.mjs";
 import { submit } from "./submit-ai-opportunities.mjs";
@@ -15,7 +15,7 @@ const date = "2027-01-31"; // Sunday and month end in Shanghai.
 const links = [["演示", "https://example.org/demo"]];
 const scores = dimensions.map(([, max]) => max);
 function sample(period = "daily") {
-	const list = Array.from({ length: { daily: 5, weekly: 10, monthly: 3 }[period] }, (_, i) => ({
+	const list = Array.from({ length: { daily: 1, weekly: 10, monthly: 3 }[period] }, (_, i) => ({
 		id: "item-" + i, name: "测试项目" + i, category: "文档", summary: "校验。",
 		market: "国内", difficulty: "低", duration: "2 天", signalDate: date,
 		signal: "演示。", heat: "未披露。", trend: "新出现", evidence: "产品演示",
@@ -52,6 +52,26 @@ test("北京时间到点才出刊：跨年、周日、大小月、闰年与创�
 	assert.deepEqual(pending("2028-02-29T01:00:00Z"), ["daily", "monthly"]);
 });
 
+test("平日只出一篇 AI 日报和一篇晨读，两个时段重复运行均不重发", (t) => {
+	const root = temp(t);
+	const at = time => dueReports(new Date("2026-12-29T" + time + ":00+08:00"), root);
+	const morning = at("09:00").due;
+	assert.deepEqual(morning, [{
+		period: "daily", cutoff: "09:00", file: "src/content/ai-opportunities/daily/2026-12-29.md",
+	}]);
+	mkdirSync(join(root, collection, "daily"), { recursive: true });
+	writeFileSync(join(root, morning[0].file), "AI 日报");
+	assert.deepEqual(at("09:59").due, []);
+	const next = at("10:00").due;
+	assert.deepEqual(next, [{
+		period: "briefing", cutoff: "10:00", file: "src/content/briefings/daily-briefing-2026-12-29.md",
+	}]);
+	mkdirSync(join(root, "src/content/briefings"), { recursive: true });
+	writeFileSync(join(root, next[0].file), "晨读");
+	assert.deepEqual(at("10:01").due, []);
+	assert.equal(at("23:59").existing.length, 2);
+});
+
 test("周日遇月末三期依次出刊，10 点优先晨读，迟到只补当日缺项", (t) => {
 	const root = temp(t);
 	const at = time => dueReports(new Date(date + "T" + time + ":00+08:00"), root);
@@ -69,6 +89,23 @@ test("周日遇月末三期依次出刊，10 点优先晨读，迟到只补当�
 	assert.equal(at("23:59").existing.length, 4);
 });
 
+test("新日报只深拆一个机会，缺口说明不能绕过上限；创刊特辑保留", () => {
+	const input = sample();
+	const body = generate(input).content.split("---\n")[2];
+	assert.equal(body.match(/^### /gm)?.length, 1);
+	assert.match(body, /客户与交付/);
+	assert.match(body, /获客与试价/);
+	assert.doesNotMatch(body, /其他机会|样本不足/);
+	assert.throws(() => generate({ ...input, analysis: [] }), /深度拆解/);
+	assert.throws(() => generate({ ...input, analysis: [...input.analysis, ...input.analysis] }), /深度拆解/);
+	input.report.projects.push({ ...input.report.projects[0], id: "second" });
+	input.report.shortfall = "没有更多样本。";
+	assert.throws(() => generate(input), /只推荐一个/);
+	const inaugural = readFileSync(join(collection, "daily", launchDate + ".md"), "utf8");
+	const report = reportSchema.parse(parse(inaugural.split("---\n")[1]));
+	assert.equal(report.projects.length + report.baseline.length, 15);
+});
+
 test("评分分档与证据分离；拒绝越界、重复或排序错位", () => {
 	assert.equal(total(scores), 100);
 	assert.deepEqual([100, 90, 89, 80, 79, 70, 69, 60, 59].map(grade),
@@ -79,7 +116,7 @@ test("评分分档与证据分离；拒绝越界、重复或排序错位", () =>
 		item.report.projects[0].scores[i]++;
 		assert.throws(() => generate(item), /分项超过上限/);
 	}
-	const item = sample();
+	const item = sample("weekly");
 	item.report.projects[0].scores[0]--;
 	assert.throws(() => generate(item), /总分降序/);
 	item.report.projects[0] = item.report.projects[1];
@@ -100,15 +137,17 @@ test("真实日历、观察范围、样本缺口、阅读预算与计划长度",
 	assert.throws(() => generate(feb), /超出观察期/);
 	const item = sample();
 	assert.throws(() => generate({ report: { ...item.report, projects: [], shortfall: "无来源。" }, analysis: [] }));
-	item.report.projects.pop();
-	assert.throws(() => generate(item), /样本不足/);
-	item.report.shortfall = "仅四项有证据。";
-	assert.match(generate(item).content, /> 仅四项/);
+	const weekly = sample("weekly");
+	weekly.report.projects.pop();
+	assert.throws(() => generate(weekly), /样本不足/);
+	weekly.report.shortfall = "仅九项有证据。";
+	assert.match(generate(weekly).content, /> 仅九项/);
 	item.report.projects[0].signalDate = "2027-01-29";
 	assert.throws(() => generate(item), /超出观察期/);
-	for (const p of item.report.projects) Object.assign(p, {
-		signalDate: date, signal: "字".repeat(350), proof: "字".repeat(350), test: "字".repeat(350),
-	});
+	const project = item.report.projects[0];
+	project.signalDate = date;
+	for (const field of ["signal", "proof", "test", "customer", "workflow", "channel", "pricing", "tech", "cost", "risk"])
+		project[field] = "字".repeat(350);
 	assert.throws(() => generate(item), /阅读预算/);
 });
 

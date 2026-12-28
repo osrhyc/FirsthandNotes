@@ -81,7 +81,9 @@ export const reportSchema = reportFields.superRefine((report, ctx) => {
 		fail(period === "weekly" ? "周报日期必须是周日" : "月报日期必须是月末");
 	if (baseline.length && (period !== "daily" || pubDate !== launchDate))
 		fail("历史样本只用于首期导入");
-	if (projects.length < { daily: 5, weekly: 10, monthly: 3 }[period] && !report.shortfall)
+	if (period === "daily" && pubDate !== launchDate && projects.length !== 1)
+		fail("日报只推荐一个 AI 商业机会");
+	if (period !== "daily" && projects.length < (period === "weekly" ? 10 : 3) && !report.shortfall)
 		fail("样本不足时必须说明核查结果及缺口");
 	const seen = new Set<string>();
 	for (const project of [...projects, ...baseline]) {
@@ -120,8 +122,8 @@ export const incomingSchema = z.object({
 }).strict().superRefine(({ report, analysis, plan, directions }, ctx) => {
 	const n = report.projects.length;
 	const fail = (message: string) => ctx.addIssue({ code: "custom", message });
-	if (report.period === "daily" && (analysis.length < Math.min(1, n) || analysis.length > Math.min(2, n)))
-		fail("日报深入拆解一至两项");
+	if (report.period === "daily" && (analysis.length < 1 || analysis.length > Math.min(2, n)))
+		fail(report.pubDate === launchDate ? "创刊日报深入拆解一至两项" : "日报需要一篇对应的深度拆解");
 	if (report.period === "weekly" && (analysis.length < Math.min(3, n) + 1 || plan.length !== 7))
 		fail("周报需前三项拆解、赛道分析和七天计划");
 	if (report.period === "monthly" && (analysis.length < 4 || plan.length !== 30 || directions.length < 3))

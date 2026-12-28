@@ -10,7 +10,10 @@ export async function getStaticPaths() {
 		import.meta.env.PROD ? isPublishedContentDate(data.published) : true,
 	);
 	return entries.map((entry) => {
-		const [year, month, day] = entry.data.published.toISOString().slice(0, 10).split("-");
+		const date = entry.data.published.toISOString().slice(0, 10);
+		if (entry.id !== "daily-briefing-" + date)
+			throw new Error("每日简报文件名与出刊日不符：" + entry.id + "，应为 daily-briefing-" + date);
+		const [year, month, day] = date.split("-");
 		return { params: { year, month, day }, props: { entry } };
 	});
 }
