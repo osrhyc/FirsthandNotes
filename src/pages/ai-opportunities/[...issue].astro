@@ -1,0 +1,89 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { launchDate, periodStart, periods, type Period } from "@/data/ai-opportunities";
+import { getIssues, issuePath, issueUrl } from "@utils/opportunity-utils";
+import "@/styles/opportunities.css";
+
+interface Props {
+	period: Period;
+	entry?: CollectionEntry<"opportunities">;
+	archive: { title: string; date: string; href: string }[];
+}
+
+export async function getStaticPaths() {
+	const entries = await getIssues();
+	return (Object.keys(periods) as Period[]).flatMap((period) => {
+		const items = entries.filter(e => e.data.period === period);
+		const archive = items.map(({data}) => ({
+			date: data.pubDate, title: data.title, href: issueUrl(period, data.pubDate),
+		}));
+		const route = (issue: string | undefined, entry?: CollectionEntry<"opportunities">) => ({
+			params: {issue}, props: {period, entry, archive},
+		});
+		return [
+			...(period === "daily" ? [route(undefined, items[0])] : []),
+			route(period, items[0]),
+			...items.map(e => route(issuePath(period,e.data.pubDate), e)),
+		];
+	});
+}
+
+const { period, entry, archive } = Astro.props;
+const issue = entry?.data;
+const Content = entry && (await render(entry)).Content;
+const label = periods[period];
+const schedule = { daily:"每天", weekly:"每周日", monthly:"每月最后一天" };
+const subject = { daily:"今日行动", weekly:"下周行动", monthly:"下月行动" };
+const dated = Boolean(Astro.params.issue?.includes("/"));
+const canonical = new URL(issueUrl(period,issue?.pubDate),Astro.site);
+const history = archive.filter(item => item.date !== issue?.pubDate);
+const date = issue && new Intl.DateTimeFormat("zh-CN", {
+	year:"numeric", month:"long", day:"numeric", weekday:"long", timeZone:"Asia/Shanghai",
+}).format(new Date(issue.pubDate));
+---
+<MainGridLayout fullWidth title={issue ? issue.title + " · AI 商业机会" + label : "AI 商业机会" + label}
+	description={issue?.description || "收录适合个人开发者的商业机会与付费证据。"} setOGTypeArticle={!!issue}>
+	<link rel="canonical" slot="head" href={canonical} />
+	<div class="journal">
+		<header class="journal-head">
+			<div><Icon name="material-symbols:newspaper-rounded" />AI 商业机会</div>
+			<nav aria-label="报告周期">
+				{(Object.keys(periods) as Period[]).map(key=>
+					<a aria-current={period === key ? "page" : undefined} href={issueUrl(key)}>{periods[key]}</a>
+				)}
+			</nav>
+		</header>
+		{issue && Content ? (
+			<article data-pagefind-body={dated ? true : undefined}>
+				<header class="issue-title">
+					<div class="issue-date">
+						<time datetime={issue.pubDate}>{date}</time>
+						<span>北京 {issue.cutoff}</span>
+						<span>{issue.projects.length} 个{period === "monthly" ? "跟踪项目" : "机会"}</span>
+					</div>
+					<h1 data-pagefind-meta="title">{issue.title}</h1>
+					<p>{issue.description}</p>
+				</header>
+				<p class="issue-action"><strong>{subject[period]}</strong>{issue.action}</p>
+				<div class="issue-copy"><Content /></div>
+				<footer>
+					<p>{issue.pubDate === launchDate && "创刊号 · "}观察时段：北京时间 {periodStart(issue)} 至 {issue.pubDate} {issue.cutoff}。</p>
+					<p>评分为编辑判断，与证据可信度分开。试单价、开发周期和调用成本为估算，不代表实际收益。</p>
+					{!dated && <a href={issueUrl(period, issue.pubDate)}>本期固定链接 <Icon name="material-symbols:link-rounded" /></a>}
+				</footer>
+			</article>
+		) : (
+			<section class="issue-wait">
+				<h1>AI 商业机会{label}</h1>
+				<p>首期{label}尚未发布。更新安排：{schedule[period]}北京时间 09:00。</p>
+				{period !== "daily" && <a href={issueUrl("daily")}>阅读最新日报</a>}
+			</section>
+		)}
+		{history.length > 0 && <nav class="issue-archive" aria-label={label + "归档"}>
+			<h2>其他{label}</h2>
+			{history.map(item=><a href={item.href}><time datetime={item.date}>{item.date}</time>{item.title}</a>)}
+		</nav>}
+	</div>
+</MainGridLayout>

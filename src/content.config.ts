@@ -1,5 +1,6 @@
 import { defineCollection, reference, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { reportSchema } from "./data/ai-opportunities";
 
 const articleFields = {
 	title: z.string(),
@@ -110,6 +111,10 @@ const briefingsCollection = defineCollection({
 });
 
 export const collections = {
+	opportunities: defineCollection({
+		loader: glob({ pattern: "**/*.md", base: "./src/content/ai-opportunities" }),
+		schema: reportSchema,
+	}),
 	posts: postsCollection,
 	books: booksCollection,
 	bookNotes: bookNotesCollection,

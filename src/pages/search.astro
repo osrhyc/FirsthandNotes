@@ -9,16 +9,27 @@ import {
 	isPublishedContentDate,
 } from "@utils/content-utils";
 import { getPostUrlBySlug } from "@utils/url-utils";
+import { getIssues, issueUrl } from "@utils/opportunity-utils";
+import { periods } from "@/data/ai-opportunities";
 
-const [posts, books, notes, briefings] = await Promise.all([
+const [posts, books, notes, briefings, issues] = await Promise.all([
 	getPublishedPosts(),
 	getBooks(),
 	getCollection("bookNotes"),
 	getBriefings(),
+	getIssues(),
 ]);
 const bookMap = new Map(books.map((book) => [book.slug, book]));
 
 const records = [
+	...issues.map(({ data }) => ({
+		title: data.title,
+		description: data.description,
+		url: issueUrl(data.period, data.pubDate),
+		type: "AI 商业机会" + periods[data.period],
+		keywords: data.pubDate + " " + [...data.projects, ...(data.baseline ?? [])]
+			.map((item) => item.name).join(" "),
+	})),
 	...posts.map((post) => ({
 		title: post.data.title,
 		description: post.data.description,

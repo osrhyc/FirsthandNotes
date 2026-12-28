@@ -1,0 +1,91 @@
+.journal {
+	--ink: #111d2d;
+	--copy: #29384a;
+	--quiet: #606c7a;
+	--rule: #e3e6e9;
+	--gold: #895a0b;
+	margin: 0 auto;
+	padding: 0 48px 50px;
+	max-width: 60rem;
+	background: var(--card-bg);
+	color: var(--ink);
+	border-radius: var(--radius-large);
+	overflow-wrap: anywhere;
+}
+.dark .journal {
+	--ink: #f1f4f7;
+	--copy: #d7dfe7;
+	--quiet: #b0bbc9;
+	--rule: #414449;
+	--gold: #f0bd59;
+}
+.journal-head,.journal-head div,.journal-head nav,.issue-date,.issue-archive a {
+	display:flex;
+	align-items:center;
+}
+.journal-head {
+	justify-content:space-between;
+	border-bottom:1px solid var(--rule);
+	gap:12px;
+}
+.journal-head div {gap:10px;font-size:19px;font-weight:700}
+.journal-head svg {font-size:25px;color:var(--brand-gold)}
+.journal-head nav {gap:28px;color:var(--quiet)}
+.journal-head a {padding:22px 4px 19px;border-bottom:3px solid transparent;font-weight:600}
+.journal-head a[aria-current] {border-color:var(--brand-gold);color:var(--ink)}
+.journal a:hover {color:var(--gold)}
+.journal article,.issue-archive,.issue-wait {max-width:46rem;margin:auto}
+.issue-title {padding-top:34px}
+.issue-date {font-size:14px;color:var(--quiet);flex-wrap:wrap;gap:6px 0;font-variant-numeric:tabular-nums}
+.issue-date span::before {content:"";display:inline-block;background:var(--rule);height:12px;margin:0 14px;vertical-align:middle;width:1px}
+.journal h1,.journal h2,.journal h3 {font-weight:700;line-height:1.5;text-wrap:balance}
+.journal h1 {font-size:31px;margin:12px 0 14px}
+.journal h2 {font-size:23px;margin:38px 0 14px;border-top:1px solid var(--rule);padding-top:26px}
+.journal h3 {font-size:20px;margin:28px 0 10px}
+.issue-copy h2::before {content:"";display:inline-block;background:var(--brand-gold);border-radius:2px;width:4px;height:20px;margin-right:11px;vertical-align:-1px}
+.issue-title p,.issue-action,.issue-copy,.issue-wait p {font-size:17px;line-height:1.95;color:var(--copy)}
+.issue-title p {color:var(--quiet);text-wrap:pretty}
+.issue-action {margin:24px 0 34px;padding:2px 0 2px 18px;border-left:3px solid var(--brand-gold)}
+.issue-action strong {color:var(--gold);margin-right:12px}
+.issue-copy .anchor {display:none}
+.issue-copy h2 + section > h3,.issue-copy h2+h3 {margin-top:18px}
+.issue-copy :is(h2,h3) {color:var(--ink)}
+.issue-copy h3 + p {font-size:14px;color:var(--quiet);line-height:1.85;text-wrap:balance}
+.issue-copy h3 + p strong {color:var(--gold)}
+.issue-copy :is(p,blockquote) {margin:12px 0}
+.issue-copy strong {font-weight:650;color:var(--ink)}
+.issue-copy ul,.issue-copy ol {padding-left:1.5rem;list-style:decimal}
+.issue-copy ul {list-style:disc}
+.issue-copy li {padding-left:6px;margin:8px 0}
+.issue-copy li::marker {color:var(--gold);font-weight:600}
+.issue-copy p:has(>a:first-child) {color:var(--quiet);font-size:14px}
+.issue-copy a,.issue-wait a,.journal footer a {color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--link-underline)}
+.journal a:hover {text-decoration-color:currentColor}
+.journal footer {color:var(--quiet);font-size:14px;line-height:1.85;border-top:1px solid var(--rule);padding-top:20px;margin-top:32px}
+.journal footer a {display:inline-flex;gap:5px;align-items:center;margin-top:10px}
+.journal footer svg {font-size:18px}
+.issue-archive a {gap:18px;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.issue-archive time {white-space:nowrap;color:var(--quiet);font-size:14px;font-weight:400}
+.issue-wait {padding:50px 0}
+.issue-wait p {margin:0 0 16px}
+@media(max-width:720px) {
+	.journal {padding:0 21px 36px;border-radius:0}
+	.journal-head div {gap:6px;font-size:16px}
+	.journal-head svg {font-size:20px}
+	.journal-head nav {gap:15px;font-size:14px}
+	.journal-head a {padding:17px 1px 14px}
+	.issue-title {padding-top:24px}
+	.issue-date,.issue-copy h3+p {font-size:13px}
+	.issue-date span::before {margin:0 8px}
+	.journal h1 {font-size:25px}
+	.journal h2 {font-size:21px;margin:24px 0 12px;padding-top:19px}
+	.journal h3 {font-size:19px}
+	.issue-title p,.issue-action,.issue-copy,.issue-wait p {font-size:16px;line-height:1.9}
+	.issue-action {padding-left:12px;margin:20px 0 24px}
+	.issue-archive a {flex-direction:column;align-items:start;gap:3px}
+}
+@media(max-width:375px) {
+	.journal {padding-inline:16px}
+	.journal-head nav {gap:10px}
+	.issue-date {font-size:12px}
+}

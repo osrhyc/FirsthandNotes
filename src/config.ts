@@ -58,6 +58,10 @@ export const navBarConfig: NavBarConfig = {
 			name: "晨读",
 			url: "/briefings/",
 		},
+		{
+			name: "AI 商业机会",
+			url: "/ai-opportunities/",
+		},
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{

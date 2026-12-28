@@ -14,7 +14,7 @@ export const SERIES = [
 
 let sortedPostsPromise: Promise<PostEntry[]> | undefined;
 
-function getShanghaiDateKey(date = new Date()) {
+export function getShanghaiDateKey(date = new Date()) {
 	const parts = new Intl.DateTimeFormat("en-CA", {
 		timeZone: "Asia/Shanghai",
 		year: "numeric",

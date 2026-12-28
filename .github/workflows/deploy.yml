@@ -2,8 +2,13 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, ai-inbox/daily, ai-inbox/weekly, ai-inbox/monthly]
   workflow_dispatch:
+
+# Do not drop the third report when month end falls on a Sunday.
+concurrency:
+  group: firsthand-pages
+  queue: max
 
 permissions:
   contents: read
@@ -11,11 +16,46 @@ permissions:
   id-token: write
 
 jobs:
+  report:
+    if: >-
+      github.repository == 'osrhyc/FirsthandNotes' &&
+      github.event_name == 'push' && startsWith(github.ref, 'refs/heads/ai-inbox/') &&
+      !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Check report publisher
+        env:
+          SENDER: ${{ github.event.sender.id }}
+        run: test "$SENDER" = 6419695
+      - name: Use trusted main, not the submitted branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate, build and publish one report
+        run: node --experimental-strip-types scripts/publish-ai-opportunities.mjs
+      # GITHUB_TOKEN pushes do not trigger push workflows. Dispatch Pages on main.
+      - name: Request Pages deployment on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
   build:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
