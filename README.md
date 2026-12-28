@@ -40,7 +40,7 @@ Astro 直接读取五个 Content Collection，构建过程不复制 Markdown，�
 - 每日简报：`.ai/daily-briefing.md`
 - [AI 商业机会](https://blog.liuchengyong.cn/ai-opportunities/)：[写作、投递和失败处理](.ai/ai-opportunities.md)
 
-[本机出刊](.ai/local-reports.md)复用 Codex 的「每日简报」会话。北京时间 09:00 出一篇 AI 商业机会日报，只推荐一个项目，周日另出周报，月末最后一天另出月报；10:00 单独出一篇综合晨读。各期独立核验、只提交本期 Markdown，用本机 Git 推送 `main`，GitHub Pages 负责部署。不要同时启用云端同类任务。
+[本机出刊](.ai/local-reports.md)复用 Codex 的「每日简报」会话。目标为北京时间 09:00 每天一份 AI 热门清单，周日汇总近七天日报，月末汇总本月日报；10:00 单独出一篇综合晨读。每次校验并只提交当期 Markdown，用本机 Git 推送 `main`，GitHub Pages 负责部署。仓库脚本不含定时器，须在 Codex 确认本机任务已启用，不要同时启用云端同类任务。
 
 本机需保持唤醒，Codex 与网络可用。用 Node 22.14+ 在干净且与远端同步的仓库中检查今日缺项；首条命令只读，不启用排程。AI 报告可从本地 JSON 导入：
 

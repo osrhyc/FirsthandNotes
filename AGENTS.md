@@ -67,7 +67,7 @@ For the scheduled 每日简报, follow `.ai/daily-briefing.md`.
 
 - Follow `.ai/ai-opportunities.md` for AI 商业机会. Keep this a reading experience: latest article, 日报 / 周报 / 月报 and dated links. No dashboard or separate filters.
 - Use the same local Codex thread at 09:00 Asia/Shanghai (daily, Sundays, last calendar day). Run `node scripts/due-reports.mjs` on a clean synchronized checkout. Do not create a second scheduler.
-- Import the local JSON with `npm run import:opportunities -- /path/to/report.json`. Only the due Markdown issue may be committed and pushed to `main` per run of the publication steps. No other content or code is authorized.
+- Import one short, linked daily list of 5–10 opportunities with `npm run import:opportunities -- /path/to/report.json`. No deep dive. After that day's issue is published, summarize the actual daily lists with `npm run summarize:opportunities -- weekly YYYY-MM-DD` on Sundays and `npm run summarize:opportunities -- monthly YYYY-MM-DD` on month ends. When both are due, do both in sequence. Only the due Markdown issue may be committed and pushed to `main` per run of the publication steps. No other content or code is authorized.
 - Use Node 22.14+ and run `npm run check:opportunities`, `npm run check` and `npm run build`. Do not bypass failures or silently replace an issue.
 
 ## Frontend Interview Learning Station
