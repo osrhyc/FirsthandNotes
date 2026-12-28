@@ -103,6 +103,8 @@ Recommended body:
 
 ## Validation And Publishing
 
+Before writing in the local checkout, check the current branch and worktree. The 09:00 AI opportunity reports can advance the upstream branch before this 10:00 run. On a clean, tracked branch use `git pull --ff-only` to pick up those commits. If the histories diverge or unrelated changes would be included, stop and report it; never reset, force push, or include another module in this task's commit.
+
 Before publishing:
 
 1. Check that the date and filename agree and that no briefing for the date already exists.

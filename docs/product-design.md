@@ -8,7 +8,7 @@
 
 一手笔记是一个以 Markdown 为长期数据源的个人知识站。它不追求收集尽可能多的信息，而是把经过研究、完整阅读和持续筛选的内容整理成可以长期回看的知识。
 
-当前包含五个主要内容模块（软考模块于 2026-10-13 新增）：
+当前包含六个主要内容模块：
 
 | 模块 | 用途 | 内容入口 |
 | --- | --- | --- |
@@ -17,6 +17,7 @@
 | 软考 | 2027 高级系统架构设计师，每天 2 小时的基础、架构与应试学习 | `/ruankao/` |
 | 书籍 | 基于用户提供原书的逐章精读笔记 | `/books/` |
 | 晨读 | 技术、商业、创业、营销、金融、股市和基金信息 | `/briefings/` |
+| AI 商业机会 | 面向个人开发者的日报、周报、月报 | `/ai-opportunities/` |
 
 名词手册是文章阅读中的辅助能力，暂不作为独立的一级产品。
 
@@ -61,6 +62,10 @@
 - 今日核心完成后仍提供加练，但不会大量提前解锁未来 S/A 级核心专题。
 - 模块没有后端、AI 运行时或定时任务，完全兼容 GitHub Pages。
 
+### 2.5 AI 商业机会
+
+以阅读为主。栏目首页直接呈现最新日报全文，页首仅以三个普通链接切换日报、周报、月报。正文依次给出一个行动、事实和付费证据、判断和来源；相关往期置于文末。单栏适配移动端和深色主题，不为项目库、榜单或筛选器另设操作页。分项评分、稳定项目 ID 和新增信息源留在 Markdown 元数据；趋势和本周排序直接写进文章。全站搜索指向有日期的固定链接。
+
 ## 3. 当前技术架构
 
 技术基座为 Astro 5 + Fuwari + Markdown，输出纯静态页面并由 GitHub Pages 托管。无需数据库、CMS、后端服务或常驻运行时。
@@ -72,17 +77,19 @@ src/content/posts/       普通文章与名词手册
 src/content/books/       一书一份元数据
 src/content/book-notes/  逐章精读笔记
 src/content/briefings/   每日简报
+src/content/ai-opportunities/<period>/YYYY-MM-DD.md  AI 商业机会
 src/data/interview-plan.ts       28 天课程路径
 src/data/interview-task-pool.ts  预置静态任务池
 ```
 
-四个 Markdown 目录分别对应四个 Astro Content Collection：
+五个 Markdown 目录分别对应五个 Astro Content Collection：
 
 ```text
 posts       普通文章和名词解释
 books       书籍元数据
 bookNotes   章节笔记
 briefings   每日简报
+opportunities   AI 商业机会
 ```
 
 `bookNotes.book` 使用 Astro `reference("books")` 引用真实书籍条目。引用不存在、字段类型错误或必填字段缺失时，构建直接失败。页面所需的书籍目录、分类统计和简报归档均在构建时从 Collection 查询，不保留 `.generated/` 内容投影层。面试模块使用经过 TypeScript 校验的静态数据，不属于 Markdown Collection。
@@ -92,7 +99,7 @@ briefings   每日简报
 桌面端与移动端使用同一套信息层级：
 
 ```text
-首页 / 技术 / 面试 / 软考 / 阅读 / 晨读 / 归档 / 关于 / 搜索
+首页 / 技术 / 面试 / 软考 / 阅读 / 晨读 / AI 商业机会 / 归档 / 关于 / 搜索
 ```
 
 移动端仅折叠进菜单，不维护另一套分类。
@@ -110,6 +117,10 @@ briefings   每日简报
 /briefings/               最新晨读与历史晨读
 /briefings/YYYY/MM/DD/    指定日期晨读
 /briefings/topics/[topic]/  晨读主题
+/ai-opportunities/        最新日报（另支持 /daily/ 子路径）
+/ai-opportunities/weekly/ 最新周报
+/ai-opportunities/monthly/ 最新月报
+/ai-opportunities/[period]/YYYY/MM/DD/  按周期和日期归档
 /interviews/              28 天 Session 学习站
 /ruankao/                 系统架构设计师学习站
 /archive/                 全站归档
@@ -124,7 +135,7 @@ briefings   每日简报
 
 ```text
 Markdown 源文件
-  -> 四个 Collection 的 Schema 与引用校验
+  -> 五个 Collection 的 Schema 与引用校验
 静态面试数据
   -> TypeScript 类型检查与客户端调度
   -> Astro 静态构建
@@ -142,7 +153,7 @@ npm run build
 npm run dev -- --port 4321
 ```
 
-普通文章和书籍笔记先在本地构建、预览并由用户确认，再提交或推送。GitHub Pages 工作流只负责在 `main` 更新后重新构建和发布。
+普通文章和书籍笔记先在本地构建、预览并由用户确认，再提交或推送。GitHub Pages 只部署 `main`；同一工作流另有按分支隔离的 AI 商业机会接收步骤。
 
 ## 4. 写作与阅读 Agent
 
@@ -153,6 +164,7 @@ npm run dev -- --port 4321
 | 研究型写作 | `.ai/writing-agent.md` | 技能文档、内容拆解、人物行业、大事件等 |
 | 真读精读 | `.ai/read-book.md` | 基于用户提供 PDF/EPUB 的完整逐章精读 |
 | 每日简报 | `.ai/daily-briefing.md` | 每日联网检索、筛选、去重、写作与发布 |
+| AI 商业机会 | `.ai/ai-opportunities.md` | 三个已有任务独立成稿，共用一个校验和发布流程 |
 
 工具专属入口保持轻量，只负责指向共享规则：
 
@@ -178,6 +190,10 @@ ChatGPT 定时任务
 
 该自动化只获得“每日简报”范围内的定时发布授权。普通文章和书籍笔记仍执行本地预览后由用户明确批准发布的流程。检索规则、内容结构和失败处理见 `.ai/daily-briefing.md`。
 
+### 5.1 AI 商业机会自动化
+
+沿用三个 ChatGPT 任务，均为北京时间 09:00，分别在每天、每周日、每月最后一天运行。每个任务继续推送给用户，同时只向对应 `ai-inbox/<period>` 分支提交当日公开 JSON。原 Pages 工作流串行排队，从 `main` 取受信代码，校验投递、生成单篇 Markdown、测试、构建并以快进方式更新 `main`，随后请求同一工作流部署。失败时保留投递、报告阶段和原因。三期创刊号均标实际整理日 2026-12-28，月报只覆盖截至该日的材料。
+
 ## 6. 视觉基线
 
 - Fuwari 是站点 UI 与阅读体验的基础，不再混入管理后台、Starlight 或其他主题体系。
@@ -192,7 +208,7 @@ ChatGPT 定时任务
 - 争议内容必须区分已确认事实、单方说法、传闻和编辑推断。
 - 精读笔记必须可追溯到原书阅读单元，原书和提取文本永不入库。
 - 自动化校验失败时不得强行发布，应保留草稿并报告失败原因。
-- 每次代码或规则改动都要提交独立 commit；除已授权的每日简报任务外，不自动推送。
+- 每次代码或规则改动都要提交独立 commit；仅已授权的每日简报和 AI 商业机会任务能自动发布各自范围内的内容。
 
 ## 8. 与旧方案的差异
 
@@ -200,7 +216,7 @@ ChatGPT 定时任务
 
 - 不使用 n8n，定时工作由 ChatGPT 任务承担。
 - 简报发布时间不是 11:00，而是每天 10:00。
-- 已建立 `posts / books / bookNotes / briefings` 四个独立 Collection，并删除旧同步脚本和 `.generated/` 投影。
+- 已建立 `posts / books / bookNotes / briefings / opportunities` 五个独立 Collection，并删除旧同步脚本和 `.generated/` 投影。
 - 不将首页改造成包含所有模块的仪表盘。
 - 不新增书籍详情中间页，书籍首页直接进入章节阅读。
 - 普通文章、书籍章节和每日简报使用各自的语义化路由。

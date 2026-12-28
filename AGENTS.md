@@ -16,12 +16,13 @@ The GitHub Pages workflow publishes `dist/`.
 
 ## Documentation
 
-Markdown source data is split across four Astro Content Collections:
+Markdown source data is split across five Astro Content Collections:
 
 - `src/content/posts/`: regular articles and glossary posts.
 - `src/content/books/`: one metadata file per book.
 - `src/content/book-notes/`: chapter notes linked to books with `reference("books")`.
 - `src/content/briefings/`: daily briefings.
+- `src/content/ai-opportunities/`: AI business opportunity journals, keyed by period and Shanghai date.
 
 Use `astro.config.mjs`, `src/config.ts`, `src/content.config.ts`, `src/styles/`, `src/components/`, and `src/layouts/` for site/theme changes.
 
@@ -61,6 +62,13 @@ For the scheduled 每日简报, follow `.ai/daily-briefing.md`.
 - Research dynamically across AI, development, entrepreneurship, marketing, business, finance, stocks, and funds.
 - Keep facts, market interpretation, rumors, and editorial inference distinct, with source links.
 - The daily briefing automation has publication permission only for its own briefing output. Other content still requires local review and explicit approval.
+
+## AI Business Opportunities
+
+- Follow `.ai/ai-opportunities.md` for AI 商业机会. Keep this a reading experience: latest article, 日报 / 周报 / 月报 and dated links. No dashboard or separate filters.
+- Reuse the three existing ChatGPT tasks at 09:00 Asia/Shanghai (daily, Sundays, last calendar day). Do not create another scheduler or change the 10:00 briefing.
+- Only these tasks may submit their own public report JSON to the corresponding `ai-inbox/<period>` branch. The Pages workflow validates and publishes one Markdown issue. This does not authorize edits to any other content or code.
+- Use Node 22.14+ and run `npm run check:opportunities`, `npm run check` and `npm run build`. Do not bypass failures or silently replace an issue.
 
 ## Frontend Interview Learning Station
 
