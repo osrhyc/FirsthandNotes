@@ -59,7 +59,7 @@ const reportFields = z.object({
 	period: z.enum(["daily", "weekly", "monthly"]), pubDate: date,
 	cutoff: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
 	title: line(96), description: line(240), action: line(260),
-	projects: z.array(projectSchema).max(10),
+	projects: z.array(projectSchema).min(1).max(10),
 	// The launch survey spans a month. Do not count it as a day's discoveries.
 	baseline: z.array(projectSchema).max(15).optional(),
 	sources: z.array(source).max(80).optional(), shortfall: line().optional(),

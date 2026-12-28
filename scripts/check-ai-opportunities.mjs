@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { dimensions, grade, reportSchema, total } from "../src/data/ai-opportunities.ts";
 import { collection, generate, writeReport } from "./import-ai-opportunities.mjs";
 import { publish, readDelivery } from "./publish-ai-opportunities.mjs";
+import { submit } from "./submit-ai-opportunities.mjs";
 
 const date = "2027-01-31"; // Sunday and month end in Shanghai.
 const links = [["演示", "https://example.org/demo"]];
@@ -66,6 +67,7 @@ test("真实日历、观察范围、样本缺口、阅读预算与计划长度",
 	feb.report.pubDate = "2027-02-28";
 	assert.throws(() => generate(feb), /超出观察期/);
 	const item = sample();
+	assert.throws(() => generate({ report: { ...item.report, projects: [], shortfall: "无来源。" }, analysis: [] }));
 	item.report.projects.pop();
 	assert.throws(() => generate(item), /样本不足/);
 	item.report.shortfall = "仅四项有证据。";
@@ -121,20 +123,27 @@ test("临时远端：拒绝越权和过期提交；构建失败不推送；遇�
 	const remote = "file://" + join(root, "origin");
 	git("clone", remote, "sender");
 	const sender = gitAt(join(root, "sender"));
+	sender("config", "--local", "user.name", "Test");
+	sender("config", "--local", "user.email", "test@example.org");
 	sender("commit", "--allow-empty", "-m", "base");
 	sender("push", "origin", "main");
 	const main = () => gitAt(join(root, "origin"))("rev-parse", "main");
 	const before = main();
 	const item = sample();
-	sender("switch", "-c", "ai-inbox/daily");
-	mkdirSync(join(root, "sender/inbox"));
-	writeFileSync(join(root, "sender/inbox", date + ".json"), JSON.stringify(item));
-	sender("add", "inbox");
-	sender("commit", "-m", "report");
-	sender("push", "origin", "ai-inbox/daily");
-	sender("switch", "main");
+	sender("push", "origin", "HEAD:refs/heads/ai-inbox/daily");
+	const working = join(root, "sender");
+	writeFileSync(join(working, "local.txt"), "保留暂存区");
+	sender("add", "local.txt");
+	const send = (payload) => submit(payload, "daily", working, Date.parse(date + "T01:05:00Z"));
+	assert.throws(() => send(sample("monthly")), /周期/);
+	const {sha} = send(item);
+	assert.equal(send(item).sha, undefined);
+	assert.throws(() => send({...item, report: {...item.report, title: "另一篇"}}), /拒绝覆盖/);
+	assert.equal(sender("branch", "--show-current"), "main");
+	assert.equal(sender("status", "--porcelain"), "A  local.txt");
+	assert.equal(sender("worktree", "list", "--porcelain").split("worktree ").length, 2);
 	const event = {
-		ref: "refs/heads/ai-inbox/daily", before, after: sender("rev-parse", "ai-inbox/daily"),
+		ref: "refs/heads/ai-inbox/daily", before, after: sha,
 		head_commit: { timestamp: date + "T01:05:00Z" },
 	};
 	const runner = (name) => {
@@ -148,18 +157,20 @@ test("临时远端：拒绝越权和过期提交；构建失败不推送；遇�
 	assert.throws(() => publish(event, first, () => { throw new Error("构建失败"); }), /构建失败/);
 	assert.equal(main(), before);
 	let checks = 0;
-	const sha = publish(event, runner("success"), () => {
+	const published = publish(event, runner("success"), () => {
 		if (++checks !== 1) return;
 		writeFileSync(join(root, "sender/briefing.md"), "晨读");
 		sender("add", "briefing.md");
-		sender("commit", "-m", "concurrent briefing");
+		sender("commit", "-m", "concurrent briefing", "--only", "--", "briefing.md");
 		sender("push", "origin", "main");
 	});
 	assert.equal(checks, 2);
-	assert.equal(sha, main());
+	assert.equal(published, main());
 	const inspect = gitAt(join(root, "origin"));
 	assert.equal(inspect("show", "main:briefing.md"), "晨读");
 	assert.equal(inspect("diff", "--name-only", "main^", "main"), collection + "/daily/" + date + ".md");
 	assert.equal(publish(event, runner("repeat"), () => assert.fail("不应重复发布")), "unchanged");
-	assert.equal(main(), sha);
+	assert.equal(main(), published);
+	assert.equal(send(item).status, "in-main");
+	assert.equal(sender("status", "--porcelain"), "A  local.txt");
 });

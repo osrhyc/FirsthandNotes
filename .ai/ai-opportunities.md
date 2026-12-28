@@ -52,7 +52,7 @@
 
 1. 在 ChatGPT 正常推送当期，另向 GitHub 仓库 `osrhyc/FirsthandNotes` 投递。只允许使用本任务对应的已有分支 `ai-inbox/daily`、`ai-inbox/weekly` 或 `ai-inbox/monthly`。不创建任务、分支、PR 或其他定时器，不修改晨读、仓库代码、发布配置或 main。
 2. 先读 main 的 `src/content/ai-opportunities/<period>/YYYY-MM-DD.md`，再查自己分支的 `inbox/YYYY-MM-DD.json`。已发布则核实网页并复用链接；已投递则只查结果，不能新建副本或覆盖。读权限不明时不能把错误当成文件不存在。
-3. 若均不存在，用 GitHub 的创建文件能力在自己分支一次提交上述 JSON 一个文件，消息 `Submit AI opportunity report <period>/YYYY-MM-DD`。日期取本次北京时间，不跨日改名。只有仓库所有者直接的、非强推的单提交可以投递；文件上限 256 KiB，截止后 48 小时内提交。
+3. 只选一种投递方式。若任务能访问已授权的本机项目，将 JSON 放在仓库外的临时文件，进入项目执行 `npm run submit:opportunities -- <period> /path/to/report.json`（Node 22.14+），脚本自动完成第 2 步核查，独立临时工作区正常推送，不动当前分支和暂存区。否则用具有该组织仓库 Contents 写权限的 GitHub 连接器在自己分支创建上述 JSON 一个文件，消息 `Submit AI opportunity report <period>/YYYY-MM-DD`。日期取本次北京时间，不跨日改名。只接受已授权账号直接的、非强推的单提交；文件上限 256 KiB，截止后 48 小时内提交。写入结果不明先复查，不得双投。
 4. 原 Pages 工作流排队，从 main 读取受信脚本，不执行投递分支内容。脚本验证元数据、日期和来源，生成一篇 Markdown，运行专项测试、类型检查与全站构建，再单文件提交。远端有新提交就以新基线重新校验，不强推。重复内容不新增提交，不同内容拒绝覆盖。成功后通过同一工作流的 workflow_dispatch 发布 main。分支只作收件箱；接收逻辑若变更，维护者要同步三条收件分支上的 workflow 版本。
 5. 查看提交对应的 Actions、main 上的文件和 `https://blog.liuchengyong.cn/ai-opportunities/<period>/YYYY/MM/DD/` 的标题及日期。只在确认后报告已上线。若缺少连接、授权、构建失败或还在队列里，照常推送报告，明确阶段、原因和可核验的提交/运行链接；不能访问仓库时同时保留可恢复的公开 JSON 附件，不伪报成功。
 
