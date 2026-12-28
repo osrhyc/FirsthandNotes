@@ -59,6 +59,9 @@ const date = issue && new Intl.DateTimeFormat("zh-CN", {
 			<article data-pagefind-body={dated ? true : undefined}>
 				<header class="issue-title">
 					<div class="issue-date">
+						{issue.pubDate === launchDate && <strong>
+							{period === "daily" ? "创刊号" : "创刊回顾"} · 非定时生成
+						</strong>}
 						<time datetime={issue.pubDate}>{date}</time>
 						<span>北京 {issue.cutoff}</span>
 						<span>{issue.projects.length} 个{period === "monthly" ? "跟踪项目" : "机会"}</span>
@@ -69,7 +72,7 @@ const date = issue && new Intl.DateTimeFormat("zh-CN", {
 				<p class="issue-action"><strong>{subject[period]}</strong>{issue.action}</p>
 				<div class="issue-copy"><Content /></div>
 				<footer>
-					<p>{issue.pubDate === launchDate && "创刊号 · "}观察时段：北京时间 {periodStart(issue)} 至 {issue.pubDate} {issue.cutoff}。</p>
+					<p>观察时段：北京时间 {periodStart(issue)} 至 {issue.pubDate} {issue.cutoff}。</p>
 					<p>评分为编辑判断，与证据可信度分开。试单价、开发周期和调用成本为估算，不代表实际收益。</p>
 					{!dated && <a href={issueUrl(period, issue.pubDate)}>本期固定链接 <Icon name="material-symbols:link-rounded" /></a>}
 				</footer>

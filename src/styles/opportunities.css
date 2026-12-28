@@ -37,6 +37,7 @@
 .journal article,.issue-archive,.issue-wait {max-width:46rem;margin:auto}
 .issue-title {padding-top:34px}
 .issue-date {font-size:14px;color:var(--quiet);flex-wrap:wrap;gap:6px 0;font-variant-numeric:tabular-nums}
+.issue-date strong {margin-right:16px;color:var(--gold)}
 .issue-date span::before {content:"";display:inline-block;background:var(--rule);height:12px;margin:0 14px;vertical-align:middle;width:1px}
 .journal h1,.journal h2,.journal h3 {font-weight:700;line-height:1.5;text-wrap:balance}
 .journal h1 {font-size:31px;margin:12px 0 14px}
@@ -76,6 +77,7 @@
 	.journal-head a {padding:17px 1px 14px}
 	.issue-title {padding-top:24px}
 	.issue-date,.issue-copy h3+p {font-size:13px}
+	.issue-date strong {flex-basis:100%;margin-right:0}
 	.issue-date span::before {margin:0 8px}
 	.journal h1 {font-size:25px}
 	.journal h2 {font-size:21px;margin:24px 0 12px;padding-top:19px}
