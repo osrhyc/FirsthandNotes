@@ -58,7 +58,7 @@ Core requirements:
 
 For the scheduled 每日简报, follow `.ai/daily-briefing.md`.
 
-- The scheduler is a ChatGPT task running daily at 10:00 Asia/Shanghai. Do not introduce n8n.
+- Follow `.ai/local-reports.md` in the existing local Codex thread at 10:00 Asia/Shanghai. Do not introduce n8n.
 - Research dynamically across AI, development, entrepreneurship, marketing, business, finance, stocks, and funds.
 - Keep facts, market interpretation, rumors, and editorial inference distinct, with source links.
 - The daily briefing automation has publication permission only for its own briefing output. Other content still requires local review and explicit approval.
@@ -66,8 +66,8 @@ For the scheduled 每日简报, follow `.ai/daily-briefing.md`.
 ## AI Business Opportunities
 
 - Follow `.ai/ai-opportunities.md` for AI 商业机会. Keep this a reading experience: latest article, 日报 / 周报 / 月报 and dated links. No dashboard or separate filters.
-- Reuse the three existing ChatGPT tasks at 09:00 Asia/Shanghai (daily, Sundays, last calendar day). Do not create another scheduler or change the 10:00 briefing.
-- Only these tasks may submit their own public report JSON to the corresponding `ai-inbox/<period>` branch. The Pages workflow validates and publishes one Markdown issue. This does not authorize edits to any other content or code.
+- Use the same local Codex thread at 09:00 Asia/Shanghai (daily, Sundays, last calendar day). Run `node scripts/due-reports.mjs` on a clean synchronized checkout. Do not create a second scheduler.
+- Import the local JSON with `npm run import:opportunities -- /path/to/report.json`. Only the due Markdown issue may be committed and pushed to `main` per run of the publication steps. No other content or code is authorized.
 - Use Node 22.14+ and run `npm run check:opportunities`, `npm run check` and `npm run build`. Do not bypass failures or silently replace an issue.
 
 ## Frontend Interview Learning Station

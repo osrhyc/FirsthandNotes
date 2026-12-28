@@ -40,11 +40,12 @@ Astro 直接读取五个 Content Collection，构建过程不复制 Markdown，�
 - 每日简报：`.ai/daily-briefing.md`
 - [AI 商业机会](https://blog.liuchengyong.cn/ai-opportunities/)：[写作、投递和失败处理](.ai/ai-opportunities.md)
 
-每日简报由 ChatGPT 定时任务在每天 10:00（Asia/Shanghai）触发，不使用 n8n。Codex、Claude Code 和 Cursor 的工具入口都应引用 `.ai/` 中的共享规则，避免维护多份不同规范。
+[本机出刊](.ai/local-reports.md)复用 Codex 的「每日简报」会话。北京时间 09:00 处理 AI 商业机会日报，周日加周报，月末最后一天加月报；10:00 单独处理晨读。各期独立核验、只提交本期 Markdown，用本机 Git 推送 `main`，GitHub Pages 负责部署。不要同时启用云端同类任务。
 
-AI 商业机会打开即读最新日报，周报和月报在同一栏切换。沿用三个已有 ChatGPT 任务，北京时间每天、每周日、每月最后一天 09:00 各自生成报告。原 Pages 工作流接收分周期的 JSON，校验后只提交对应一期 Markdown。没有第二套定时器。任务需能访问已授权的本机仓库（`npm run submit:opportunities -- daily /path/to/report.json`）或有组织仓库写权限的 GitHub 连接器。手动导入和测试用 Node 22.14+：
+本机需保持唤醒，Codex 与网络可用。用 Node 22.14+ 在干净且与远端同步的仓库中检查今日缺项；首条命令只读，不启用排程。AI 报告可从本地 JSON 导入：
 
 ```bash
+node scripts/due-reports.mjs
 npm run import:opportunities -- /path/to/report.json
 npm run check:opportunities
 npm run check

@@ -1,6 +1,6 @@
 # Daily Briefing Agent
 
-This is the shared workflow for the Firsthand Notes daily briefing. The scheduled run is owned by a ChatGPT task. Do not add n8n or another scheduler.
+This is the shared workflow for the Firsthand Notes daily briefing. Use the [local Codex report workflow](local-reports.md) and process only the due `briefing` entry. Do not add n8n or another scheduler.
 
 ## Schedule And Scope
 
@@ -61,7 +61,7 @@ Do not turn market movement into investment advice. Distinguish observed prices 
 Write one file:
 
 ```text
-src/content/briefings/YYYY-MM-DD.md
+src/content/briefings/daily-briefing-YYYY-MM-DD.md
 ```
 
 Use:
@@ -71,35 +71,20 @@ Use:
 title: '每日简报｜YYYY-MM-DD'
 description: '概括当天最值得关注的几项变化'
 pubDate: 'YYYY-MM-DD'
+category: '每日简报'
+level: 'AI · 开发 · 创业 · 金融'
 tags: ['每日简报']
 ---
 ```
 
-Recommended body:
+Use the user's current briefing instructions and this section order:
 
-```markdown
-## 今日重点
-
-> 用 3-5 句话给出全局判断，不复述目录。
-
-## 分类名称
-
-### 事件标题
-
-**发生了什么：**
-
-**为什么重要：**
-
-**可以关注：**
-
-## 今日观察
-
-明确标记这是基于上述事实的编辑判断。
-
-## 来源说明
-
-说明时间窗口、筛选和不确定性，不重复罗列正文已有链接。
-```
+- 今日主线：3 至 5 句，兼顾技术、资金去向与非 AI 市场。
+- 速览：6 至 10 条，至少 3 条非 AI。
+- 重点详读：8 至 12 个二级标题，通常至多 4 条 AI，至少 4 条非 AI。每条包含事实、背景、影响、行动、风险及来源。
+- 非 AI 热点与传统商机、赚钱与市场方向、国内平台/自建站小生意观察：各至少 3 条，优先非 AI。说明谁付费、获客与供给、转化、定价假设、验证、售后和平台风险。
+- 创业/产品机会、营销/内容选题：各至少 3 条。涉及金融时写金融与市场观察，声明不构成投资建议。
+- 今日行动清单：按优先级列 3 至 7 条。来源索引按主题整理。
 
 ## Validation And Publishing
 
@@ -111,7 +96,7 @@ Before publishing:
 2. Open every cited URL and verify that it supports the nearby claim.
 3. Check names, numbers, currencies, dates, market sessions, and time zones.
 4. Run `npm run check` and `npm run build`.
-5. Commit only the new or corrected briefing and related generated source changes that belong in Git.
+5. Commit only the current briefing as `Add daily briefing YYYY-MM-DD` (or `Update daily briefing YYYY-MM-DD` for an explicitly requested correction).
 6. Push only as part of the explicitly authorized daily briefing automation.
 
 If research, citation checks, content checks, build, commit, or push fails, do not silently publish a partial issue. Preserve the draft locally and report the exact failure.

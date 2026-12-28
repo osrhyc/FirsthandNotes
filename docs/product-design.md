@@ -164,7 +164,7 @@ npm run dev -- --port 4321
 | 研究型写作 | `.ai/writing-agent.md` | 技能文档、内容拆解、人物行业、大事件等 |
 | 真读精读 | `.ai/read-book.md` | 基于用户提供 PDF/EPUB 的完整逐章精读 |
 | 每日简报 | `.ai/daily-briefing.md` | 每日联网检索、筛选、去重、写作与发布 |
-| AI 商业机会 | `.ai/ai-opportunities.md` | 三个已有任务独立成稿，共用一个校验和发布流程 |
+| AI 商业机会 | `.ai/ai-opportunities.md` | 本机独立生成三种周期的报告，按期校验和发布 |
 
 工具专属入口保持轻量，只负责指向共享规则：
 
@@ -176,13 +176,13 @@ npm run dev -- --port 4321
 
 ## 5. 每日简报自动化
 
-每日简报由 ChatGPT 的定时任务在每天 10:00（Asia/Shanghai）触发，不使用 n8n。
+每日简报复用本机 Codex「每日简报」会话，目标时间为每天 10:00（Asia/Shanghai）。参见[本机出刊](../.ai/local-reports.md)。
 
 ```text
-ChatGPT 定时任务
+本机 Codex 检查当日缺项
   -> 搜索过去 24 小时及持续发酵的重要信息
   -> 来源分级、交叉验证、与近期简报去重
-  -> 生成 src/content/briefings/YYYY-MM-DD.md
+  -> 生成 src/content/briefings/daily-briefing-YYYY-MM-DD.md
   -> 内容检查与构建
   -> 提交并推送 GitHub
   -> GitHub Actions 发布
@@ -192,7 +192,7 @@ ChatGPT 定时任务
 
 ### 5.1 AI 商业机会自动化
 
-沿用三个 ChatGPT 任务，均为北京时间 09:00，分别在每天、每周日、每月最后一天运行。每个任务继续推送给用户，同时只向对应 `ai-inbox/<period>` 分支提交当日公开 JSON。原 Pages 工作流串行排队，从 `main` 取受信代码，校验投递、生成单篇 Markdown、测试、构建并以快进方式更新 `main`，随后请求同一工作流部署。失败时保留投递、报告阶段和原因。三期创刊号均标实际整理日 2026-12-28，月报只覆盖截至该日的材料。
+同一会话在北京时间 09:00 处理 AI 日报，周日增加周报，每月最后一天增加月报。`node scripts/due-reports.mjs` 仅计算当日待办，不安装定时器。不同周期依次检索、向用户推送、本机导入、校验，只向 `main` 提交对应的单篇 Markdown。GitHub Pages 处理后续发布。收件分支兼容历史投递，不作为定时任务的第二条写入路径。三期创刊号均标实际整理日 2026-12-28，月报只覆盖截至该日的材料。
 
 ## 6. 视觉基线
 
@@ -214,7 +214,7 @@ ChatGPT 定时任务
 
 已经从旧方案中修正：
 
-- 不使用 n8n，定时工作由 ChatGPT 任务承担。
+- 不使用 n8n，本机触发并生成报告，GitHub 负责静态部署。
 - 简报发布时间不是 11:00，而是每天 10:00。
 - 已建立 `posts / books / bookNotes / briefings / opportunities` 五个独立 Collection，并删除旧同步脚本和 `.generated/` 投影。
 - 不将首页改造成包含所有模块的仪表盘。
