@@ -12,6 +12,22 @@ This is the shared workflow for the Firsthand Notes daily briefing. The schedule
 
 ## Research Workflow
 
+### Digital Self Integration
+
+The `digital-self` skill is installed locally at `/Users/chengyongliu/.codex/skills/digital-self/SKILL.md` from `baoyudu/digital-self`, reviewed revision `de642216dce49586998f6e8cf8c8b6017dd2124c`.
+
+For scheduled briefings, use only a user-approved briefing preference extract at `.ai/private/daily-briefing-preferences.md`. During explicit Digital Self conversations, reconcile confirmed topic preferences, current priorities and constraints into this extract, with date and provenance. Do not copy the full portrait or private experiences. This is a limited briefing integration, not authorization to run the full interview skill unattended.
+
+Profile initialization and storage location require the user's choice in the interactive skill. Until initialized, continue with existing confirmed preferences. Scheduled runs must not initiate interviews, invent a profile, scan private accounts, export a portrait, or read all personality dimensions. New memories do not override the briefing's factual, diversity, or privacy requirements.
+
+Before selecting topics, read `.ai/private/daily-briefing-preferences.md` if present. This is a local, Git-ignored preference record, not publishable source material. If missing, use the user's explicit briefing instructions; do not invent memories or claim access to other conversations.
+
+- Apply explicit current user instructions before stored preferences. Use preferences to rank topics, never to relax verification, diversity, or publication constraints.
+- Update the private record from explicit user feedback and relevant memories actually accessible in the current run. Record date and provenance; distinguish confirmed preferences from tentative interests. Do not infer approval from silence or treat assistant-proposed business ideas as user projects.
+- Keep only necessary topic preferences and constraints. Do not collect credentials, private messages, sensitive personal information, or unrelated personal details. Do not search private accounts to enrich the profile without authorization.
+- Review recent briefings for repetition and follow up on earlier opportunities only when new evidence changes the assessment. Reassess temporary priorities weekly; expire unconfirmed short-term interests rather than making them permanent.
+- Public articles must remain self-contained: do not quote the private profile, reveal personal context, or include private files in content collections, assets, build output, commits, or publication. Never force-add ignored profile files. Do not publish workflow/configuration changes under the automation's briefing-only permission.
+
 1. Read the latest seven daily briefings in `src/content/briefings/`.
 2. Search broadly in Chinese and English.
 3. Build a candidate pool larger than the final issue.

@@ -29,3 +29,6 @@ book-workspace/
 *.mobi
 *.pdf
 .ssr/
+
+# Private daily briefing preferences; never publish or commit.
+.ai/private/
