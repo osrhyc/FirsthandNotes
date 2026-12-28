@@ -46,13 +46,18 @@ async function runSearch(value: string) {
 				response.results.slice(0, 40).map((result) => result.data()),
 			);
 			if (currentRequest === requestId) {
-				results = entries.map((entry) => ({
+				// Pagefind can return scattered characters but miss a literal Chinese title.
+				const phrase = keyword.toLocaleLowerCase();
+				const titles = records.filter((row) => row.title.toLocaleLowerCase().includes(phrase)).slice(0, 8);
+				const seen = new Set(titles.map((row) => row.url));
+				const fullText = entries.filter((entry) => !seen.has(entry.url)).map((entry) => ({
 					title: entry.meta.title || "未命名内容",
 					description: entry.excerpt.replace(/<[^>]+>/g, ""),
 					url: entry.url,
 					type: "全文",
 					keywords: "",
 				}));
+				results = entries.length ? [...titles, ...fullText].slice(0, 40) : fallbackSearch(keyword);
 			}
 		} catch {
 			if (currentRequest === requestId) results = fallbackSearch(keyword);

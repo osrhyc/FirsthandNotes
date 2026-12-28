@@ -50,7 +50,7 @@
 .issue-copy .anchor {display:none}
 .issue-copy h2 + section > h3,.issue-copy h2+h3 {margin-top:18px}
 .issue-copy :is(h2,h3) {color:var(--ink)}
-.issue-copy h3 + p {font-size:14px;color:var(--quiet);line-height:1.85;text-wrap:balance}
+.issue-copy h3 + p {font-size:14px;color:var(--quiet);line-height:1.85;text-wrap:balance;word-break:keep-all}
 .issue-copy h3 + p strong {color:var(--gold)}
 .issue-copy :is(p,blockquote) {margin:12px 0}
 .issue-copy strong {font-weight:650;color:var(--ink)}
