@@ -1,0 +1,605 @@
+{
+  "report": {
+    "period": "weekly",
+    "pubDate": "2026-12-28",
+    "cutoff": "14:47",
+    "title": "十个机会里，先试一份门店纠错单",
+    "description": "创刊周报，回看截至 12 月 28 日的七天。最容易开口的是门店问答纠错，最容易低估成本的是把客服和财务一起接下。排序看个人能否交付，不按热度排。",
+    "action": "找一家刚搬过店的商家，让店主确认旧址、新址和三个常见问题。先交一张带出处的错答对照表，再问对方愿不愿意付费复测。",
+    "projects": [
+      {
+        "id": "geo-audit",
+        "name": "AI 搜索里的品牌纠错",
+        "category": "GEO 与获客",
+        "market": "国内外",
+        "difficulty": "低",
+        "duration": "1 至 2 天",
+        "signalDate": "2026-12-22",
+        "trend": "新出现",
+        "evidence": "实际成交",
+        "confidence": "高",
+        "scores": [
+          23,
+          17,
+          15,
+          14,
+          6,
+          9,
+          4
+        ],
+        "links": [
+          [
+            "武汉广电公告",
+            "https://www.hubeigpa.com/view_5614.html"
+          ],
+          [
+            "海外小单",
+            "https://www.upwork.com/freelance-jobs/apply/AEO-SEO-specialist-for-small-local-business-audit-schema-answer-visibility_~022135476646590024988/"
+          ],
+          [
+            "GitHub · Elmo",
+            "https://github.com/elmohq/elmo"
+          ]
+        ],
+        "summary": "固定顾客真正会问的十个问题，找出 AI 回答里可用官网材料核对的事实错误。",
+        "signal": "12 月 22 日，Upwork 一位服务商要找人给本地商家做 AI 搜索检查。任务写到了检查抓取、复测 10 至 15 个问题和改写 3 至 5 个页面。",
+        "heat": "这是一份能按条验收的工作清单，并非行业均价。",
+        "proof": "海外项目页显示固定预算 350 美元，正文里每客报价和交期仍是占位符。另据 12 月 21 日武汉广电公告，腾讯云以 164,049 元成交。两者不是同一规格，后者也不是回款凭证。",
+        "customer": "有公开店址、价格与营业时间的连锁品牌，以及替它们维护官网的服务商。",
+        "workflow": "商家先签认事实表。用同样的 10 问测三个产品，保存时间、回答与引用；修正自有页面后隔周复测。",
+        "channel": "先向本地建站公司展示一条可复现的门店地址错误，让其邀请商户共同核查。",
+        "pricing": "试报 399 元一次诊断，复测另报 199 元；不按推荐排名收费。",
+        "tech": "H5 对照表与 Node 定时导出，允许手工录入；开源 Elmo 可参考追踪结构。",
+        "license": "Elmo 为 MIT，保留版权与许可。模型、搜索及引用内容的使用权限另核。",
+        "cost": "静态页加表格；30 次问答按每次 800 入、500 出约 2.4 万入及 1.5 万出 Token，联网检索另算。",
+        "local": "选用客户真实使用且可合法访问的服务，保留日期、地区和版本，避免将不同渠道回答混作同一实验。",
+        "risk": "模型回答波动，引用变化不等于销售增长；不承诺收录、推荐或操纵排名。",
+        "test": "邀一家门店核对 30 条结果，展示一处有依据的差错并报复测价；没人愿付费，先不建监控平台。"
+      },
+      {
+        "id": "interactive-mini-tools",
+        "name": "把笔记做成互动小工具",
+        "category": "平台红利",
+        "market": "国内",
+        "difficulty": "低",
+        "duration": "1 至 3 天",
+        "signalDate": "2026-12-26",
+        "trend": "新出现",
+        "evidence": "平台规则",
+        "confidence": "高",
+        "scores": [
+          17,
+          18,
+          15,
+          15,
+          6,
+          10,
+          4
+        ],
+        "links": [
+          [
+            "抖音指引",
+            "https://creator.douyin.com/doubridge/portal/guide"
+          ],
+          [
+            "小红书容器",
+            "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/container-runtime"
+          ],
+          [
+            "赞赏规则",
+            "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/platform-api-reward"
+          ],
+          [
+            "抖音投稿",
+            "https://creator.douyin.com/doubridge/portal"
+          ],
+          [
+            "小红书创服",
+            "https://creator.xiaohongshu.com/new/red-app"
+          ],
+          [
+            "小工具开发起步",
+            "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started"
+          ],
+          [
+            "XFeed 快照",
+            "https://xfeed.ai/topics/2026-12/ai-monetize"
+          ]
+        ],
+        "summary": "把婚礼预算笔记做成能算桌数、调整餐标并生成预算卡的互动 H5。",
+        "signal": "抖音小站与小红书小工具的公开资料都指向同一个机会：一篇讲宴会预算的内容，可以让读者把自己的桌数填进去。12 月 26 日相关制作分享在社区传播。",
+        "heat": "据 XFeed 转录，两帖曝光快照约 23.7 万、18 万。未据此推算使用人数、付费率或平台分成。",
+        "proof": "官方文档能核实投稿和小红书的有条件赞赏能力，不能证明普通账号都能开通收费，更没有保底收益。",
+        "customer": "婚庆工作室和宴会销售，愿意为减少来回报价的次数、更新自己的套餐付费。",
+        "workflow": "给出人数、桌容量和备桌数，向上取整后计算区间。结果卡列出未含项目，先用匿名测试数据。",
+        "channel": "向两家工作室演示真实套餐；站内仅用已获权限的笔记互动和分享能力。",
+        "pricing": "试报 499 元一套模板，换季改价 99 元。平台赞赏另记，以实际结算单为准。",
+        "tech": "Vue 或原生 H5 共用计算逻辑，打包、保存和分享适配两套容器。AI 只辅助生成测试样例。",
+        "license": "原创代码与授权图文；平台的 SDK、资源包和商标分别依其协议使用。",
+        "cost": "单页离线计算，运行时 0 Token，无新增服务器；主要成本是真机兼容与审核返工。",
+        "local": "先测自有 H5 样机，有账号权限后再分别投稿。特定模型调用、流量扶持与商业化资格分开看。",
+        "risk": "同质工具容易复制。审核可能退回，未经许可外链导流可能限制账号；不收集宾客名单。",
+        "test": "让两家门店各按一份真实套餐试算；有人肯付费定制第二套再增加平台专属功能。",
+        "platforms": [
+          {
+            "name": "抖音小站",
+            "portal": "https://creator.douyin.com/doubridge/portal",
+            "docs": "https://creator.douyin.com/doubridge/portal/guide",
+            "access": "用创作者账号进入「发布作品」。已有 H5 先经小站 CLI 转换、预览并打包 ZIP，确认封面、标题和可见范围后送审。",
+            "invite": "公开指南未列通用邀请码或统一申请表。若账号提示受邀，按发布页展示的体验申请或官方站内邀请办理；无入口就按未开通处理。",
+            "business": "先向商家交付定制计算器或互动问答。投稿通过不等于进入推荐流，不把网传 DOU+ 额度算现金收入。"
+          },
+          {
+            "name": "小红书小工具",
+            "portal": "https://creator.xiaohongshu.com/new/red-app",
+            "docs": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+            "access": "登录创作服务平台，进入 Builder Hub 的「小工具」。ZIP 根目录放 index.html，模拟器和 iOS、Android 真机验收，按创服提示开权限、送审。",
+            "invite": "文档未提供通用邀请码领取页，也未承诺所有实名号免邀。以账号内的开放入口、申请提示或官方邀请为准，切勿购买转让资格。",
+            "business": "可测试预算卡、选型器。赞赏要检查发布开关和客户端 9.53.3 以上兼容性，rewardAuthor 成功回调不能证明付款或金额。"
+          }
+        ]
+      },
+      {
+        "id": "support-inbox",
+        "name": "AI 客服和票据录入",
+        "category": "工作流",
+        "market": "国内外",
+        "difficulty": "中",
+        "duration": "3 至 5 天",
+        "signalDate": "2026-12-27",
+        "trend": "新出现",
+        "evidence": "客户预算",
+        "confidence": "高",
+        "scores": [
+          20,
+          17,
+          13,
+          14,
+          6,
+          8,
+          5
+        ],
+        "links": [
+          [
+            "招募与雇用记录",
+            "https://www.upwork.com/freelance-jobs/apply/Automation-expert-needed_~022137085596174776254/"
+          ],
+          [
+            "n8n 许可",
+            "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+          ]
+        ],
+        "summary": "先在只读副本里把投诉邮件匹配到订单，给出回复草稿，财务录入独立报价。",
+        "signal": "12 月 27 日的 Upwork 需求把两个岗位的工作合在同一笔预算里：客服每天处理约百封来信，会计还要把供应商发票对回采购单。",
+        "heat": "发帖方披露的工作量没有独立核验，页面显示超过 50 份提案。",
+        "proof": "300 美元是两条流程合计预算；页面已有一人获雇，不显示他最终收了多少。",
+        "customer": "有共享收件箱的独立站客服主管，痛点是查单慢、重复回复和票据漏填。",
+        "workflow": "只读匹配订单号，分类并按政策起草回复；金额偏高、地址不符或订单不唯一时转人工。",
+        "channel": "从建站服务商转介的店铺试起，拿一周脱敏旧单比较人工和辅助处理时间。",
+        "pricing": "试报 600 元一条只读流程，维护试报 199 元每月。发票提取与财务对接分开谈。",
+        "tech": "在客户自有 n8n 内接入只读导出，Node 校验订单，PostgreSQL 记录人工改动。",
+        "license": "核对 n8n 可持续使用许可与企业功能边界，先交付配置服务，不售共享托管账户。",
+        "cost": "客户已有实例，100 封各 1,200 入、300 出，日约 12 万入、3 万出 Token，票据 OCR 单算。",
+        "local": "按店铺隔离并脱敏，先限制输出为草稿，不开放退款、转账或自动发信。",
+        "risk": "现成客服插件可能更便宜。错配一单就可能泄露个人信息，自动退款风险尤其大。",
+        "test": "手工抽查 30 个旧单，错配即停；没有错配且审改耗时少三成，再报只读试点。"
+      },
+      {
+        "id": "agent-design-kit",
+        "name": "团队编程助手与设计规范",
+        "category": "开发工具",
+        "market": "国内外",
+        "difficulty": "中",
+        "duration": "2 至 4 天",
+        "signalDate": "2026-12-27",
+        "trend": "跟踪",
+        "evidence": "产品演示",
+        "confidence": "中",
+        "scores": [
+          17,
+          18,
+          14,
+          14,
+          6,
+          9,
+          4
+        ],
+        "links": [
+          [
+            "21st 文档",
+            "https://mcp.21st.dev/docs/taste"
+          ],
+          [
+            "Product Hunt 周榜",
+            "https://www.producthunt.com/leaderboard/weekly/2026/52"
+          ],
+          [
+            "LINUX DO 原帖",
+            "https://linux.do/t/topic/3429909"
+          ],
+          [
+            "T3 Code",
+            "https://github.com/pingdotgg/t3code"
+          ]
+        ],
+        "summary": "把团队组件规范变成多种编程助手都能读取的示例，再用同一套回归测试验收。",
+        "signal": "21st 在本周 Product Hunt 榜单排第 4，它把设计偏好交给编程助手。团队可以拿已经评审通过的组件做参照，测一次生成后还有几处要改。",
+        "heat": "同榜的 Raycast Agents 和 T3 Code 说明工具供给在增多，不能据此推算企业席位。",
+        "proof": "目前只看到产品文档和开发者反馈，没拿到采购记录。",
+        "customer": "同时使用多种编码助手的前端团队，负责人想减少同一组件反复改样式的时间。",
+        "workflow": "选一个表单，固定校验、空态和权限规范，分别让两个助手生成，比较回归失败项与人工修复分钟。",
+        "channel": "给外包团队负责人提供一次自有仓库的前后对比，按模块售卖规范梳理。",
+        "pricing": "试报 1,200 元一次表单规范接入，含五个示例与一轮验收，后续组件另报。",
+        "tech": "React 或 Vue 示例页、仓库级规则文件、Playwright 截图回归，在现有 CI 里运行。",
+        "license": "参考 T3 Code 的 MIT 源码时保留声明，商标品牌不在授权内；客户组件与规则不得跨项目复制。",
+        "cost": "复用 CI 和客户授权，两助手各跑三次，每次约 5,000 入、1,500 出 Token；研发返修另计。",
+        "local": "规则放在客户仓库，受限项目改成本地评测，仅导出汇总数据。",
+        "risk": "内置规则和组件文档是直接替代品。不同模型版本会影响对照结果，不能把一次测试泛化。",
+        "test": "选一张带空态和报错态的表单，让两位同事分别验收；只有返工时间下降才试报团队接入费。"
+      },
+      {
+        "id": "shop-margin",
+        "name": "1688 选品与店铺日报",
+        "category": "电商",
+        "market": "国内",
+        "difficulty": "低",
+        "duration": "2 至 3 天",
+        "signalDate": "2026-12-25",
+        "trend": "跟踪",
+        "evidence": "产品演示",
+        "confidence": "中",
+        "scores": [
+          18,
+          16,
+          14,
+          15,
+          6,
+          9,
+          4
+        ],
+        "links": [
+          [
+            "GitHub · 1688",
+            "https://github.com/next-1688/1688-shopkeeper"
+          ],
+          [
+            "帖文存档",
+            "https://gaubee.com/events/month/2026-12"
+          ],
+          [
+            "X · 原帖",
+            "https://x.com/star666nb/status/2136412269030322324"
+          ]
+        ],
+        "summary": "用进价、运费和退货损失筛掉看似便宜却不挣钱的货源，给小店交五款候选。",
+        "signal": "12 月 25 日，社区讨论的 1688-shopkeeper 把货源搜索和店铺数据带进开发工具。对商家来说，缺的可能只是给每一款货算清退货后的毛利。",
+        "heat": "12 月 28 日仓库约 1,700 星，累计关注而非日增或活跃店铺。",
+        "proof": "仓库是能力演示，不代表有 1,700 家店使用；只接受店方授权的数据导出。",
+        "customer": "缺少专职数据分析的小店店主、代运营公司。",
+        "workflow": "导入店主导出的成本表，逐项扣运费、平台费和预计退货损失，列五个候选及不推荐原因。",
+        "channel": "与一个细分类目的商家社群合作，先对照上周已卖货品复盘。",
+        "pricing": "试报 99 元一店一周，首期只覆盖一个类目和五个 SKU。",
+        "tech": "Node 读 CSV，PostgreSQL 保存成本版本，Taro 展示；价格和利润用确定性公式。",
+        "license": "未确认参考仓库有明确再分发授权，先独立写导入器。接口和数据按平台授权使用。",
+        "cost": "现有服务器跑周任务，公式 0 Token；五款摘要合计约 4,000 入、800 出 Token。",
+        "local": "先接脱敏导出表，后续官方授权由店长完成；不保管主账号，不代上架。",
+        "risk": "退货滞后、缺货和采购起订量会扭曲利润，供货价不等于可售库存。",
+        "test": "拿十笔实际售后订单回算运费与损耗，问店主愿不愿为每周更新五款货源付费。"
+      },
+      {
+        "id": "niche-casebook",
+        "name": "垂直案例库与邮件赞助",
+        "category": "内容社区",
+        "market": "国内外",
+        "difficulty": "低",
+        "duration": "1 至 2 天",
+        "signalDate": "2026-12-28",
+        "trend": "跟踪",
+        "evidence": "公开报价",
+        "confidence": "中",
+        "scores": [
+          18,
+          16,
+          15,
+          13,
+          6,
+          9,
+          4
+        ],
+        "links": [
+          [
+            "赞助价目",
+            "https://agentusecases.ai/sponsor"
+          ],
+          [
+            "GitHub 日榜",
+            "https://github.com/trending"
+          ],
+          [
+            "Horizon",
+            "https://github.com/Thysrael/Horizon"
+          ],
+          [
+            "Agent-Reach",
+            "https://github.com/Panniantong/Agent-Reach"
+          ]
+        ],
+        "summary": "面向跨境卖家，把每周亲测的一个工作流做成可复用案例，先卖定向调研。",
+        "signal": "本周末端，Horizon 与 Agent-Reach 出现在 GitHub 日榜。把案例按失败原因和适用行业整理，比复制同一份工具列表更容易解释赞助价值。",
+        "heat": "12 月 28 日采样，两个仓库分别日增 1,579 星、1,913 星。",
+        "proof": "另一个案例站 Agent Use Cases 公开标价每周 500 美元，自示售出 3 份；没有独立的到账记录。",
+        "customer": "需要筛选工具的跨境店长付调研费；有稳定读者后，工具厂商才可能购买明确标注的赞助位。",
+        "workflow": "每周筛五条，选一条用自有商品复跑；记录输入、失败条件、耗时和原始链接，读者投票下次测什么。",
+        "channel": "在一个垂直卖家社区发布实测对照表，让读者留下希望复测的环节。",
+        "pricing": "先试 299 元一次定向测评，稳定后试 49 元月订阅；明确披露赞助，付费不能买排名。",
+        "tech": "Astro 静态案例库、RSS 和小型 Node 脚本去重；Horizon 只作候选聚合。",
+        "license": "Horizon 使用 MIT，复用保留许可声明。抓取、转发原文与配图的授权要单独核对。",
+        "cost": "复用静态托管；每周 20 条各 1,500 入、200 出，约 3 万入和 4 千出 Token，另记半天实测工时。",
+        "local": "先做中文跨境卖家案例，保留原始语言链接、支付和地区限制。",
+        "risk": "免费导航已很多，内容若只有机器摘要将难续费；赞助预算也不能从开源热度推算。",
+        "test": "先写三份同一行业的案例复盘，找两家服务商看样稿，询问愿意按周还是按合格咨询付费。"
+      },
+      {
+        "id": "editorial-qa",
+        "name": "AI 稿件审核和多平台发布",
+        "category": "内容社区",
+        "market": "海外",
+        "difficulty": "低",
+        "duration": "1 至 2 天",
+        "signalDate": "2026-12-28",
+        "trend": "跟踪",
+        "evidence": "客户预算",
+        "confidence": "中",
+        "scores": [
+          18,
+          14,
+          15,
+          12,
+          5,
+          9,
+          4
+        ],
+        "links": [
+          [
+            "V2EX 招募",
+            "https://www.v2ex.com/t/1267633"
+          ],
+          [
+            "linkedin-skills",
+            "https://github.com/sergebulaev/linkedin-skills"
+          ],
+          [
+            "GitHub 日榜",
+            "https://github.com/trending"
+          ]
+        ],
+        "summary": "把一份经核实的访谈改成多渠道文案，保留事实来源、审稿意见和发布预览。",
+        "signal": "这周把发稿流程拆开看。GitHub 日榜的 linkedin-skills 解决写作步骤，V2EX 上的团队另有人手需求，负责核验事实、改平台版本。",
+        "heat": "12 月 28 日采样，仓库日增 675 星。",
+        "proof": "FANOW 写明 40 元每小时，每周约 4 至 5 小时。是岗位条件，不是软件收入，是否仍招人待确认。",
+        "customer": "向海外发布产品动态的创始人、社媒运营负责人，尤其是已用模型起草的团队。",
+        "workflow": "对照访谈逐句标来源，把长文缩写成两条短帖和邮件；在批准前只显示预览。",
+        "channel": "用一篇自有中英双语产品更新做改稿前后对照，向出海社区征集一次试改。",
+        "pricing": "试报每组 180 元含一次返修，采访、翻译另算；先按实际工时比较雇人和订阅工具。",
+        "tech": "Next.js 预览页，Node.js 校验日期和链接，审核人逐段确认，不要求移交主账号。",
+        "license": "独立实现预览和校验，不打包第三方技能；稿件、商标及转载范围由客户书面确认。",
+        "cost": "现有静态页即可。每组 5,000 入和 1,500 出 Token，另算双语审稿与返修时间。",
+        "local": "国内团队先做中英稿校核，由品牌方到各平台手动发布。",
+        "risk": "廉价排期工具很多；未经授权的批量操作可能导致账号受限，虚构经历还会损害品牌。",
+        "test": "用一篇授权长文做两个渠道版本，记录编辑的退修原因，先卖一周人工终审。"
+      },
+      {
+        "id": "ad-variants",
+        "name": "商品视频与多版本广告",
+        "category": "视频创作",
+        "market": "国内外",
+        "difficulty": "中",
+        "duration": "2 至 4 天",
+        "signalDate": "2026-12-27",
+        "trend": "跟踪",
+        "evidence": "实际成交",
+        "confidence": "高",
+        "scores": [
+          21,
+          16,
+          12,
+          13,
+          4,
+          6,
+          4
+        ],
+        "links": [
+          [
+            "国内成交公告",
+            "https://zb.ccnu.edu.cn/portal/documentView.do?id=4075032&method=view"
+          ],
+          [
+            "周榜",
+            "https://www.producthunt.com/leaderboard/weekly/2026/52"
+          ],
+          [
+            "Google 官方",
+            "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+          ]
+        ],
+        "summary": "用同一套授权商品图做三个开场，交付可继续编辑的广告素材包。",
+        "signal": "Google Flow Agent 在 Product Hunt 本周排第 8。制作变快之后，客户还得知道哪些镜头能复用、哪些素材需要重新授权。",
+        "heat": "榜单代表站内关注。",
+        "proof": "华中师大 85,000 元成交项目还含形象片、短片、驻场和培训，不能当成 AI 广告的单条收入。",
+        "customer": "持续测试素材的品牌电商团队，由投放负责人决定是否继续改版。",
+        "workflow": "产品、时长和结尾固定，只换前三秒卖点，导出三版与源文件，让客户在相近预算下分组测试。",
+        "channel": "从摄影工作室接商品图的二次制作，用一组获授权的改版对照展示交付方式。",
+        "pricing": "试报一个 SKU 三个开场 599 元，含一次改版；额外生成与源文件整理提前约定。",
+        "tech": "Node 任务队列、FFmpeg 合成和 H5 审样页。用客户已开通的视频服务，保留生成参数。",
+        "license": "商用需确认素材、肖像、音乐、字体和模型输出条款。自建模板不复制演示视频。",
+        "cost": "本机合成；按 3 版各 2 次、每次 5 秒估 30 个生成秒，脚本另计约 2,000 入、600 出 Token。",
+        "local": "先用本地可用的生成服务或实拍素材，不把海外产品预览资格当交付前提。",
+        "risk": "平台模板压价，重生成可能破坏商品外观。卖点要有证据，不能承诺点击率提升。",
+        "test": "把两段授权素材各交两个开场和一张权利清单；问客户愿不愿付第二次改版费。"
+      },
+      {
+        "id": "short-video-draft",
+        "name": "从选题到视频初稿",
+        "category": "内容自动化",
+        "market": "海外",
+        "difficulty": "中",
+        "duration": "3 至 5 天",
+        "signalDate": "2026-12-25",
+        "trend": "跟踪",
+        "evidence": "客户预算",
+        "confidence": "中",
+        "scores": [
+          20,
+          16,
+          12,
+          12,
+          4,
+          7,
+          4
+        ],
+        "links": [
+          [
+            "选题需求",
+            "https://www.upwork.com/freelance-jobs/apply/Automation-Expert-Build-Viral-Content-Research-Scriptwriting-Social-Media-System_~022136352290819542300/"
+          ]
+        ],
+        "summary": "把授权直播拆成三段带字幕、时间码和候选开场的竖屏初稿，主编负责选片。",
+        "signal": "12 月 25 日有创作者公开征集选题自动化方案。要先对照同一账号的常态，再识别异常表现，最终由作者决定是否写稿。",
+        "heat": "它和一键全量生产有不同的验收标准。",
+        "proof": "Upwork 显示预算 500 美元，没查到结算。",
+        "customer": "每周直播、剪辑积压的 MCN 或课程团队，由主编决定成片是否可用。",
+        "workflow": "转录客户自有直播，按停顿切段，标出两种开场和时间码，编辑批准后导出可修改字幕。",
+        "channel": "找有稳定长视频却很少发短内容的讲师，用其授权的一场直播试剪。",
+        "pricing": "试报 399 元一场含三条样片、一次调整，部署自动化单独报价。",
+        "tech": "Node 调 FFmpeg 和转写服务，React 时间轴审批；按客户现有 n8n 实例接入。",
+        "license": "素材、字体和音乐须有相应授权。核对 FFmpeg 构建许可和 n8n 使用范围，不出售托管访问权。",
+        "cost": "一小时源片本机处理，脚本估 2 万入、2 千出 Token；语音转写、硬盘与剪辑工时独立记录。",
+        "local": "先用普通话课件，术语词表由讲师提供，字幕与画面均交对方确认。",
+        "risk": "自动剪辑软件便宜；忽略上下文或版权核查，返工会吃掉毛利。",
+        "test": "对客户授权导出的近 20 条内容做一页复盘，看有几条建议真正排入下周选题。"
+      },
+      {
+        "id": "rocket-exit",
+        "name": "项目迁出与独立部署验收",
+        "category": "开发服务",
+        "summary": "在托管结束前确认源码、数据和外部函数能否在客户自己的环境恢复。",
+        "market": "海外",
+        "difficulty": "中",
+        "duration": "1 至 3 天",
+        "signalDate": "2026-12-27",
+        "signal": "12 月 27 日社区再次提醒应用作者导出数据。Rocket.new 官网确认已关闭新购买，要求用户在 2026 年 12 月 31 日前下载代码和数据。",
+        "heat": "这是临近截止日的提醒，不是当天才发布的停运通知，未见待迁移客户总数。",
+        "trend": "跟踪",
+        "evidence": "平台规则",
+        "confidence": "高",
+        "proof": "迁移文档能证明移动端依赖的 AI 函数地址需要替换，不能证明已有客户为代迁移付款。",
+        "scores": [
+          16,
+          10,
+          13,
+          9,
+          7,
+          9,
+          3
+        ],
+        "customer": "已有真实用户、没有专职运维的海外应用作者。",
+        "workflow": "先由客户导出项目，核对数据、附件及第三方函数；在客户的预发布环境验证登录与关键操作，再决定是否切换。",
+        "channel": "向服务过的建站客户提供一次依赖清点，公开发布原创导出检查表。",
+        "pricing": "仅试报 49 美元做只读清点，恢复演练按依赖另收；不是市场成交价。",
+        "tech": "Node 检查依赖清单，在客户自己的账号内搭建隔离测试环境；密钥不入库。",
+        "license": "只接有权迁出的代码、数据和资源，逐项核对模板、字体及第三方 SDK 许可。",
+        "cost": "静态清单不调用模型，0 Token。先用两小时人工排查，测试主机与云端函数按客户已有套餐核算。",
+        "local": "可复用跨平台恢复清单；先核对数据驻留、供应商可用性和客户书面授权。",
+        "risk": "平台已有免费迁移指南；临近截止日无法保证恢复，不能代客户保管长期凭据。",
+        "test": "让一位有授权的作者用导出副本走通一次登录、一次数据读写和一次函数调用。资料不全就交缺口清单，不承诺无损迁移。",
+        "links": [
+          [
+            "Rocket 官方通知",
+            "https://www.rocket.new/sunset"
+          ],
+          [
+            "移动端函数",
+            "https://docs.rocket.new/help/migrate-mobile-app/"
+          ],
+          [
+            "Web 部署",
+            "https://docs.rocket.new/help/migrate-to-vercel/github-sync"
+          ],
+          [
+            "社区提醒",
+            "https://www.reddit.com/r/AiBuilders/comments/1yujsk6/psa_anything_and_rocketnew_are_shutting_down/"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "开发者平台",
+        "Rocket 迁移指南",
+        "https://docs.rocket.new/help/migrate-to-vercel/github-sync",
+        "核对项目导出后要恢复哪些服务。"
+      ],
+      [
+        "新应用",
+        "Product Hunt 周榜历史",
+        "https://www.producthunt.com/leaderboard/weekly/2026/51",
+        "比较相邻周相同名次范围，不推算实际销量。"
+      ]
+    ]
+  },
+  "analysis": [
+    {
+      "heading": "怎么避免交一张无法复现的截图",
+      "text": "同名门店可能有两个地址都正确，只是一个已歇业。第一列写出问题原句，第二列记录回答指向哪家分店，第三列放店主确认的证据。把“答错”“未提及”“没有可靠材料”拆开。店主认可的是第一类能不能纠正，后两类只作为待补材料。",
+      "links": [
+        [
+          "海外小单",
+          "https://www.upwork.com/freelance-jobs/apply/AEO-SEO-specialist-for-small-local-business-audit-schema-answer-visibility_~022135476646590024988/"
+        ]
+      ]
+    },
+    {
+      "heading": "先验算，再决定要不要适配两个平台",
+      "text": "例如 181 位来宾、每桌 10 人，需要 19 桌。备桌要不要付全款、儿童是否占位，都要让店家在报价前确定。把这几个选项写清，比生成一张漂亮海报更接近成交。没有投稿权限时可用自有 H5 当面演示，不向平台用户承诺入口。",
+      "links": [
+        [
+          "赞赏规则",
+          "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/platform-api-reward"
+        ]
+      ]
+    },
+    {
+      "heading": "哪种报价最容易亏",
+      "text": "客户说“一封信自动回完”，开发者听到的可能只是生成文案。但没写订单号、同一客户有两张订单、附件打不开，都要有人处理。先计时“打开来信到找到正确订单”这一段，给错配设零容忍。报价只包识别与草稿，核算票据和操作退款都不在这笔试单里。",
+      "links": [
+        [
+          "招募与雇用记录",
+          "https://www.upwork.com/freelance-jobs/apply/Automation-expert-needed_~022137085596174776254/"
+        ]
+      ]
+    },
+    {
+      "heading": "周榜变了，预算跟着变了吗？",
+      "text": "两期 Product Hunt 各取前 17 位，只按简介明确提到编程助手的设计偏好或多助手运行环境计数。12 月 14 日当周没有符合项，21 日当周有 21st、Raycast Agents、T3 Code 三个。相反，主打替用户入会说话的产品从 Agentcall、Kea 两个降到零。这个小样本里，升温的是开发协作工具供给，降温的是会议代理在新品榜的曝光。新品榜会换批，不能据此给行业排增速。创刊周缺少连续订单序列，暂不判定任何一项持续增长。",
+      "links": [
+        [
+          "上期榜单",
+          "https://www.producthunt.com/leaderboard/weekly/2026/51"
+        ],
+        [
+          "本期榜单",
+          "https://www.producthunt.com/leaderboard/weekly/2026/52"
+        ]
+      ]
+    }
+  ],
+  "plan": [
+    "找两家近期换址或调整营业时间的店，征得同意后记录旧信息。",
+    "让一家店主确认事实表，拿不到确认就换样本。",
+    "写十个不带答案的自然问题，固定地区、版本和时间测三组。",
+    "对每个疑似错误标出可核查依据，删除仅仅措辞不同的条目。",
+    "用十五分钟讲清最影响到店的一处错误，提出一次付费诊断。",
+    "只在客户授权后更新自有页面，登记更新时间，约好复测。",
+    "记录签单、工时和未成交原因；两家都不愿付费就停止开发监控功能。"
+  ]
+}
