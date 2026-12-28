@@ -61,6 +61,31 @@
 .issue-copy li::marker {color:var(--gold);font-weight:600}
 .issue-copy p:has(>a:first-child) {color:var(--quiet);font-size:14px}
 .issue-copy a,.issue-wait a,.journal footer a {color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--link-underline)}
+.journal .issue-list {max-width:52rem}
+.issue-list h1 {font-size:28px}
+.issue-list h2 {border:0;padding:0;margin-top:32px;font-size:21px}
+.issue-list h3 {font-size:17px;margin-top:22px}
+.issue-list .issue-title p {font-size:16px;line-height:1.7}
+.issue-list .issue-copy p {font-size:14px;color:var(--quiet);line-height:1.7}
+.issue-list table {
+	width:100%;
+	table-layout:fixed;
+	border-collapse:collapse;
+	font-size:16px;
+	line-height:1.65;
+	font-variant-numeric:tabular-nums;
+}
+.issue-list :is(th,td) {text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--rule)}
+.issue-list th {font-size:14px;background:color-mix(in srgb,var(--rule) 40%,transparent);color:var(--quiet)}
+.issue-list td:first-child {font-weight:600;color:var(--ink)}
+.issue-list th:first-child {width:36%}
+.issue-list table:has(th:nth-child(3)) th:first-child {width:24%}
+.issue-list table:has(th:nth-child(3)) th:nth-child(2) {width:26%}
+.issue-list .issue-copy :is(h2,h3)[id*="youtube" i] + table th:first-child {width:74%}
+.issue-list .issue-copy h2[id*="优先"] + table th:first-child {width:15%}
+.issue-list .issue-copy a {text-decoration-thickness:1px;text-underline-offset:3px}
+.issue-list .issue-copy td a {text-wrap:pretty}
+.issue-list .issue-copy td:last-child a {display:inline-block;max-width:100%}
 .journal a:hover {text-decoration-color:currentColor}
 .journal footer {color:var(--quiet);font-size:14px;line-height:1.85;border-top:1px solid var(--rule);padding-top:20px;margin-top:32px}
 .journal footer a {display:inline-flex;gap:5px;align-items:center;margin-top:10px}
@@ -85,9 +110,42 @@
 	.issue-title p,.issue-action,.issue-copy,.issue-wait p {font-size:16px;line-height:1.9}
 	.issue-action {padding-left:12px;margin:20px 0 24px}
 	.issue-archive a {flex-direction:column;align-items:start;gap:3px}
+	.issue-list h1 {font-size:23px}
+	.issue-list h1 span {display:none}
+	.issue-list h2 {font-size:19px;margin-top:26px}
+	.issue-list .issue-title p,.issue-list table {font-size:15px}
+	.issue-list :is(th,td) {padding:9px 5px}
+	.issue-list th {font-size:13px}
+	.issue-list .issue-copy p {font-size:13px}
+	.issue-list .issue-copy h2[id*="youtube" i] + table th:first-child {width:67%}
+}
+@media(max-width:540px) {
+	.issue-list .issue-date span:last-child {display:none}
+	.issue-list table:has(th:nth-child(3)) th:first-child {width:31%}
+	.issue-list table:has(th:nth-child(3)) th:nth-child(2) {width:23%}
+	.issue-list .issue-copy h2[id*="优先"] + table th:first-child {width:18%}
+	.issue-list .issue-copy h2[id*="优先"] + table th:nth-child(2) {width:32%}
+	.issue-list .issue-copy h2[id*="赚钱方向"] + table thead {
+		position:absolute;
+		width:1px;
+		height:1px;
+		overflow:hidden;
+		clip-path:inset(50%);
+	}
+	.issue-list .issue-copy h2[id*="赚钱方向"] + table tbody tr {
+		display:grid;
+		grid-template-columns:1fr;
+		gap:3px;
+		border-block-end:1px solid var(--rule);
+		padding:14px 0;
+	}
+	.issue-list .issue-copy h2[id*="赚钱方向"] + table tbody tr:first-child {border-top:1px solid var(--rule)}
+	.issue-list .issue-copy h2[id*="赚钱方向"] + table td {padding:0;border:none}
+	.issue-list .issue-copy h2[id*="赚钱方向"] + table td:last-child {grid-column:1/-1;font-size:14px;color:var(--quiet)}
 }
 @media(max-width:375px) {
 	.journal {padding-inline:16px}
 	.journal-head nav {gap:10px}
 	.issue-date {font-size:12px}
+	.issue-list h1 {font-size:21px}
 }

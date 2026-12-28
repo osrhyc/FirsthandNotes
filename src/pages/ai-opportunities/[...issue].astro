@@ -32,6 +32,8 @@ export async function getStaticPaths() {
 
 const { period, entry, archive } = Astro.props;
 const issue = entry?.data;
+const dateSuffix = issue && "trending" in issue && issue.title.endsWith("｜" + issue.pubDate)
+	? "｜" + issue.pubDate : "";
 const Content = entry && (await render(entry)).Content;
 const label = periods[period];
 const schedule = { daily:"每天", weekly:"每周日", monthly:"每月最后一天" };
@@ -56,7 +58,7 @@ const date = issue && new Intl.DateTimeFormat("zh-CN", {
 			</nav>
 		</header>
 		{issue && Content ? (
-			<article data-pagefind-body={dated ? true : undefined}>
+			<article class:list={[{ "issue-list": "trending" in issue }]} data-pagefind-body={dated ? true : undefined}>
 				<header class="issue-title">
 					<div class="issue-date">
 						{issue.pubDate === launchDate && <strong>
@@ -64,16 +66,18 @@ const date = issue && new Intl.DateTimeFormat("zh-CN", {
 						</strong>}
 						<time datetime={issue.pubDate}>{date}</time>
 						<span>北京 {issue.cutoff}</span>
-						<span>{issue.projects.length} 个{period === "monthly" ? "跟踪项目" : "机会"}</span>
+						<span>{issue.projects.length} 个{"trending" in issue ? "方向" : "项目"}</span>
+						{"trending" in issue && issue.trending.length > 0 && <span>{issue.trending.length} 个仓库</span>}
 					</div>
-					<h1 data-pagefind-meta="title">{issue.title}</h1>
+					<h1 data-pagefind-meta="title">{issue.title.slice(0, issue.title.length - dateSuffix.length)}{dateSuffix && <span>{dateSuffix}</span>}</h1>
 					<p>{issue.description}</p>
 				</header>
-				<p class="issue-action"><strong>{subject[period]}</strong>{issue.action}</p>
+				{"action" in issue && <p class="issue-action"><strong>{subject[period]}</strong>{issue.action}</p>}
 				<div class="issue-copy"><Content /></div>
 				<footer>
-					<p>观察时段：北京时间 {periodStart(issue)} 至 {issue.pubDate} {issue.cutoff}。</p>
-					<p>评分为编辑判断，与证据可信度分开。试单价、开发周期和调用成本为估算，不代表实际收益。</p>
+					{issue.period !== "daily" || issue.pubDate !== launchDate ?
+						<p>{"format" in issue ? "日报范围" : "观察时段"}：北京时间 {periodStart(issue)} 至 {issue.pubDate} {issue.cutoff}。</p> : null}
+					{"action" in issue && <p>评分为编辑判断，与证据可信度分开。试单价、开发周期和调用成本为估算，不代表实际收益。</p>}
 					{!dated && <a href={issueUrl(period, issue.pubDate)}>本期固定链接 <Icon name="material-symbols:link-rounded" /></a>}
 				</footer>
 			</article>

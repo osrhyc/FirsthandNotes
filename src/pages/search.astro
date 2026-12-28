@@ -27,8 +27,11 @@ const records = [
 		description: data.description,
 		url: issueUrl(data.period, data.pubDate),
 		type: "AI 商业机会" + periods[data.period],
-		keywords: data.pubDate + " " + [...data.projects, ...(data.baseline ?? [])]
-			.map((item) => item.name).join(" "),
+		keywords: [
+			data.pubDate, ...data.projects.map(p => p.name),
+			...(data.period === "daily" ? (data.baseline ?? []).map(p => p.name) : []),
+			...("trending" in data ? data.trending.map(([name]) => name) : []),
+		].join(" "),
 	})),
 	...posts.map((post) => ({
 		title: post.data.title,

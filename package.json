@@ -8,6 +8,7 @@
     "check": "astro check",
     "check:opportunities": "node --experimental-strip-types --test scripts/check-ai-opportunities.mjs",
     "import:opportunities": "node --experimental-strip-types scripts/import-ai-opportunities.mjs",
+    "summarize:opportunities": "node --experimental-strip-types scripts/summarize-ai-opportunities.mjs",
     "submit:opportunities": "node --experimental-strip-types scripts/submit-ai-opportunities.mjs",
     "check:interview": "esbuild scripts/check-interview-scheduler.ts --bundle --platform=node --format=esm --outfile=.astro/interview-scheduler-check.mjs && node .astro/interview-scheduler-check.mjs",
     "check:ruankao": "esbuild scripts/check-ruankao.ts --bundle --platform=node --format=esm --outfile=.astro/ruankao-check.mjs && node .astro/ruankao-check.mjs",
